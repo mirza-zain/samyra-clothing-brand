@@ -1,26 +1,148 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Editorial palette — anchored on the logo burgundy (#661013) */
+  --color-ivory: #f7f3eb;
+  --color-paper: #fbf8f3;
+  --color-ink: #1a1613;
+  --color-burgundy: #661013;
+  --color-burgundy-deep: #4c0b0e;
+  --color-clay: #7c6e62;
+  --color-line: #e2d9cb;
+  --color-gold: #b08d57;
+  --color-blush: #ebe0d3;
+
+  /* Legacy aliases — keeps untouched pages on-palette */
+  --color-background: #f7f3eb;
+  --color-foreground: #1a1613;
+  --color-cream: #f7f3eb;
+  --color-cream-dark: #efe8dc;
+  --color-charcoal: #1a1613;
+  --color-rose: #661013;
+  --color-rose-dark: #4c0b0e;
+  --color-sage: #8a9a8b;
+  --color-border: #e2d9cb;
+  --color-samyra-cream: #f7f3eb;
+  --color-samyra-cream-dark: #efe8dc;
+  --color-samyra-charcoal: #1a1613;
+  --color-samyra-rose: #661013;
+  --color-samyra-rose-dark: #4c0b0e;
+  --color-samyra-sage: #8a9a8b;
+  --color-samyra-gold: #b08d57;
+  --color-samyra-border: #e2d9cb;
+
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), "Times New Roman", Georgia, serif;
+  --font-serif: var(--font-cormorant), "Times New Roman", Georgia, serif;
+  --font-samyra-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-burgundy);
+  color: var(--color-ivory);
+}
+
+/* Focus ring that matches the brand instead of the browser default */
+:focus-visible {
+  outline: 1px solid var(--color-burgundy);
+  outline-offset: 3px;
+}
+
+/* Animated hairline under inline links */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Motion */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-1 {
+  animation-delay: 0.1s;
+}
+.delay-2 {
+  animation-delay: 0.2s;
+}
+.delay-3 {
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

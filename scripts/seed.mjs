@@ -39,28 +39,22 @@ function matrix(sizes, colors, stockAt) {
   return variants;
 }
 
+const imgs = {
+  a: "/images/imga2.jpg",
+  b: "/images/imag1.jpg",
+  c: "/images/imag3.jpg",
+  d: "/images/story.png",
+};
+
+
 const items = [
-  {
-    name: "Ivory Emilia Hijab Set",
-    description:
-      "Premium chiffon hijab set with matching underscarf and pins. Lightweight and breathable for all-day comfort.",
-    category: "hijabs",
-    price: 4800,
-    images: ["/images/product-7.jpg"],
-    colors: ["Ivory", "Blush", "Sage", "Midnight"].map(color),
-    sizes: ["One Size"],
-    variants: matrix(["One Size"], ["Ivory", "Blush", "Sage", "Midnight"], (_, c) => [9, 7, 5, 6][c]),
-    fabric: "Premium chiffon",
-    care: "Hand wash cold, line dry in shade.",
-    isNew: true,
-  },
   {
     name: "Sage Bloom Lawn Suit",
     description:
       "Three-piece unstitched lawn suit with embroidered neckline and dupatta. Cut for semi-formal gatherings and warm afternoons.",
     category: "clothes",
     price: 12500,
-    images: ["/images/product-8.jpg"],
+    images: [imgs.a, imgs.b],
     colors: ["Sage", "Ivory", "Powder Blue"].map(color),
     sizes: ["XS", "S", "M", "L", "XL"],
     variants: matrix(["XS", "S", "M", "L", "XL"], ["Sage", "Ivory", "Powder Blue"], (s, c) => 3 + ((s + c) % 4)),
@@ -74,7 +68,7 @@ const items = [
       "Midnight kaftan with intricate hand embroidery at the neckline. Ideal for dinner wear and festive occasions.",
     category: "clothes",
     price: 18500,
-    images: ["/images/product-5.jpg"],
+    images: [imgs.c, imgs.a],
     colors: ["Midnight", "Emerald", "Burgundy"].map(color),
     sizes: ["S", "M", "L", "XL"],
     variants: matrix(["S", "M", "L", "XL"], ["Midnight", "Emerald", "Burgundy"], (s, c) => 2 + ((s * 2 + c) % 4)),
@@ -83,26 +77,12 @@ const items = [
     isNew: true,
   },
   {
-    name: "Blush Chiffon Hijab",
-    description:
-      "Everyday chiffon hijab with a soft drape and matte finish. Finished with hand-rolled edges.",
-    category: "hijabs",
-    price: 3200,
-    images: ["/images/product-3.jpg"],
-    colors: ["Blush", "Ivory", "Rose Gold"].map(color),
-    sizes: ["One Size"],
-    variants: matrix(["One Size"], ["Blush", "Ivory", "Rose Gold"], (_, c) => [12, 10, 6][c]),
-    fabric: "Chiffon",
-    care: "Hand wash cold, do not tumble dry.",
-    isNew: false,
-  },
-  {
     name: "Crimson Festive Dress",
     description:
       "Floor-length festive dress with a softly gathered waist and full sleeves. Made in small batches.",
     category: "clothes",
     price: 16900,
-    images: ["/images/product-6.jpg"],
+    images: [imgs.b, imgs.c],
     colors: ["Crimson", "Burgundy"].map(color),
     sizes: ["S", "M", "L"],
     variants: matrix(["S", "M", "L"], ["Crimson", "Burgundy"], (s, c) => [0, 3, 2, 4][(s + c) % 4]),
@@ -116,7 +96,7 @@ const items = [
       "Relaxed co-ord set in printed cotton with a straight-cut shirt and wide trousers. Easy, everyday modest dressing.",
     category: "clothes",
     price: 11200,
-    images: ["/images/product-4.jpg"],
+    images: [imgs.d, imgs.b],
     colors: ["Olive", "Mustard"].map(color),
     sizes: ["XS", "S", "M", "L", "XL"],
     variants: matrix(["XS", "S", "M", "L", "XL"], ["Olive", "Mustard"], (s, c) => 2 + ((s + c) % 5)),
@@ -125,26 +105,12 @@ const items = [
     isNew: false,
   },
   {
-    name: "Pearl White Hijab Set",
-    description:
-      "Pearl white hijab with a matching underscarf, cut from a lightweight crepe that holds its shape all day.",
-    category: "hijabs",
-    price: 5200,
-    images: ["/images/product-9.jpg"],
-    colors: ["Pearl White", "Ivory", "Champagne"].map(color),
-    sizes: ["One Size"],
-    variants: matrix(["One Size"], ["Pearl White", "Ivory", "Champagne"], (_, c) => [8, 6, 4][c]),
-    fabric: "Crepe",
-    care: "Hand wash cold, line dry.",
-    isNew: true,
-  },
-  {
     name: "Dusty Rose Lawn Suit",
     description:
       "Soft dusty rose lawn suit with a printed dupatta and delicate thread work. Unstitched, three pieces.",
     category: "clothes",
     price: 13800,
-    images: ["/images/product-2.jpg"],
+    images: [imgs.c, imgs.d],
     colors: ["Rose Gold", "Rust", "Ivory"].map(color),
     sizes: ["S", "M", "L", "XL"],
     variants: matrix(["S", "M", "L", "XL"], ["Rose Gold", "Rust", "Ivory"], (s, c) => 2 + ((s + c) % 4)),
@@ -153,6 +119,7 @@ const items = [
     isNew: false,
   },
 ];
+
 
 async function main() {
   const force = process.argv.includes("--force");
@@ -212,7 +179,7 @@ async function main() {
      on conflict (code) do nothing`,
   );
 
-  console.log(`Seeded ${items.length} products.`);
+  console.log(`Seeded ${items.length} clothing products.`);
   await pool.end();
 }
 

@@ -19,7 +19,6 @@ export function formatDateTime(value: string | Date) {
 
 export const CATEGORY_LABELS: Record<string, string> = {
   clothes: "Clothing",
-  hijabs: "Hijabs",
   unstitched: "Unstitched",
   accessories: "Accessories",
 };

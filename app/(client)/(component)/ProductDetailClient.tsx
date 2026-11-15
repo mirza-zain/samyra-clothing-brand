@@ -19,7 +19,7 @@ import { categoryLabel, formatPrice } from "@/app/lib/format";
 
 const assurances = [
   { icon: Truck, label: "Nationwide delivery" },
-  { icon: RotateCcw, label: "Easy exchanges within 7 days" },
+  { icon: RotateCcw, label: "Exchanges for incorrect/faulty items only" },
   { icon: ShieldCheck, label: "Secure checkout" },
 ];
 
@@ -70,10 +70,9 @@ export default function ProductDetailClient({
   const variant = matchVariant(product.variants, size || undefined, color || undefined);
   const stock = variant?.stock ?? 0;
   const price = variant?.price ?? product.price;
-  const soldOut = product.totalStock <= 0 || (Boolean(variant) && stock <= 0);
 
-  const maxQuantity = Math.max(1, stock || 1);
-  const clampedQuantity = Math.min(quantity, maxQuantity);
+  const maxQuantity = Math.max(0, stock);
+  const clampedQuantity = maxQuantity === 0 ? 0 : Math.min(quantity, maxQuantity);
 
   const sizeStock = (option: string) => {
     const match = matchVariant(product.variants, option, color || undefined);
@@ -97,7 +96,7 @@ export default function ProductDetailClient({
       setSizeError(true);
       return;
     }
-    if (soldOut || !variant || stock < 1) return;
+    if (!variant || stock <= 0) return;
 
     setSizeError(false);
     addItem({
@@ -108,7 +107,7 @@ export default function ProductDetailClient({
       size: size || undefined,
       color: color || undefined,
       maxStock: stock,
-      quantity: clampedQuantity,
+      quantity: Math.max(1, clampedQuantity),
     });
     setAdded(true);
     window.setTimeout(() => setAdded(false), 2200);
@@ -118,7 +117,7 @@ export default function ProductDetailClient({
     <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
       {/* Gallery */}
       <div className="lg:sticky lg:top-28 lg:self-start">
-        <div className="relative aspect-[3/4] overflow-hidden bg-blush">
+        <div className="relative aspect-[4/3] overflow-hidden bg-blush">
           {image && (
             <Image
               src={image}
@@ -136,9 +135,9 @@ export default function ProductDetailClient({
                 New
               </span>
             )}
-            {soldOut && (
+            {(stock <= 0 || product.totalStock <= 0) && (
               <span className="bg-ink/85 px-2.5 py-1 text-[9px] uppercase tracking-[0.18em] text-ivory">
-                Sold out
+                Out of stock
               </span>
             )}
           </div>
@@ -169,7 +168,7 @@ export default function ProductDetailClient({
                 onClick={() => setActiveImage(index)}
                 aria-label={`View image ${index + 1}`}
                 aria-pressed={activeImage === index}
-                className={`relative aspect-[3/4] overflow-hidden border bg-blush transition-colors ${
+                className={`relative aspect-[4/3] overflow-hidden border bg-blush transition-colors ${
                   activeImage === index ? "border-burgundy" : "border-line hover:border-clay"
                 }`}
               >
@@ -275,9 +274,9 @@ export default function ProductDetailClient({
             Only {stock} left in this selection
           </p>
         )}
-        {variant && stock <= 0 && (
-          <p className="mt-5 text-[11px] uppercase tracking-[0.16em] text-clay">
-            This selection is sold out
+        {stock <= 0 && (variant || product.totalStock <= 0) && (
+          <p className="mt-5 text-[11px] uppercase tracking-[0.16em] text-burgundy">
+            Out of stock
           </p>
         )}
 
@@ -288,17 +287,19 @@ export default function ProductDetailClient({
             <button
               type="button"
               onClick={() => setQuantity((value) => Math.max(1, value - 1))}
-              disabled={soldOut || clampedQuantity <= 1}
+              disabled={stock <= 0 || clampedQuantity <= 1}
               aria-label="Decrease quantity"
               className="flex h-8 w-8 items-center justify-center border border-line text-ink transition-colors hover:border-burgundy disabled:opacity-40"
             >
               <Minus size={14} strokeWidth={1.5} />
             </button>
-            <span className="w-6 text-center text-sm tabular-nums">{clampedQuantity}</span>
+            <span className="w-6 text-center text-sm tabular-nums">
+              {stock <= 0 ? 0 : clampedQuantity}
+            </span>
             <button
               type="button"
               onClick={() => setQuantity((value) => Math.min(maxQuantity, value + 1))}
-              disabled={soldOut || clampedQuantity >= maxQuantity}
+              disabled={stock <= 0 || clampedQuantity >= maxQuantity}
               aria-label="Increase quantity"
               className="flex h-8 w-8 items-center justify-center border border-line text-ink transition-colors hover:border-burgundy disabled:opacity-40"
             >
@@ -312,17 +313,17 @@ export default function ProductDetailClient({
           <button
             type="button"
             onClick={handleAdd}
-            disabled={soldOut}
+            disabled={stock <= 0 || !variant}
             className={`flex w-full items-center justify-center gap-3 px-8 py-4 text-[11px] uppercase tracking-[0.22em] transition-colors ${
-              soldOut
+              stock <= 0 || !variant
                 ? "cursor-not-allowed border border-line text-clay"
                 : added
                   ? "bg-burgundy-deep text-ivory"
                   : "bg-burgundy text-ivory hover:bg-burgundy-deep"
             }`}
           >
-            {soldOut ? (
-              "Sold out"
+            {stock <= 0 ? (
+              "Out of stock"
             ) : added ? (
               <>
                 <Check size={15} strokeWidth={2} />
@@ -331,7 +332,7 @@ export default function ProductDetailClient({
             ) : (
               <>
                 <ShoppingBag size={15} strokeWidth={1.5} />
-                Add to bag — {formatPrice(price * clampedQuantity)}
+                Add to bag — {formatPrice(price * Math.max(1, clampedQuantity))}
               </>
             )}
           </button>
@@ -378,7 +379,11 @@ export default function ProductDetailClient({
                 nationwide.
               </p>
               <p className="mt-2">
-                Exchanges accepted within 7 days on unworn pieces with tags attached.
+                Any product bought from Samyra&apos;s online store can be exchanged
+                from the &lsquo;Online Store ONLY&rsquo;, provided it is unused and
+                still has the label and tag in their original state. We do not
+                offer exchanges unless we deliver the incorrect order or the
+                product is faulty. This policy is applicable to local orders.
               </p>
             </div>
           </details>

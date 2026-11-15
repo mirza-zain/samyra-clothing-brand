@@ -12,13 +12,13 @@ export default function StorySection() {
   return (
     <section id="story" className="border-t border-line bg-ivory py-16 lg:py-24">
       <div className="mx-auto grid max-w-[1500px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10">
-        <div className="relative order-2 aspect-[4/5] overflow-hidden bg-blush lg:order-1 lg:aspect-[5/6]">
+        <div className="relative order-2 aspect-[4/3] overflow-hidden bg-blush lg:order-1 lg:aspect-[4/3]">
           <Image
-            src="/images/story.jpg"
-            alt="Three figures in modest dress walking along a shoreline"
+            src="/images/story.png"
+            alt="Samyra collection"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover object-[50%_40%]"
+            className="object-cover object-center"
           />
         </div>
 

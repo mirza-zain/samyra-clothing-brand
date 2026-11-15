@@ -28,7 +28,7 @@ export interface StoreProduct {
   totalStock: number;
 }
 
-const FALLBACK_IMAGE = "/images/hero.jpg";
+const FALLBACK_IMAGE = "/images/imag1.jpg";
 
 type ProductRow = typeof products.$inferSelect;
 

@@ -18,11 +18,18 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   title: {
-    default: "Samyra — Modest Clothing & Hijabs",
+    default: "Samyra — Modest Clothing",
     template: "%s — Samyra",
   },
   description:
-    "Premium ready-to-wear and hijab collections for the modern modest wardrobe. Elegance in every detail.",
+    "Premium ready-to-wear collections for the modern modest wardrobe. Elegance in every detail.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/icon.png", sizes: "512x512" }],
+  },
 };
 
 export default function RootLayout({

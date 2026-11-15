@@ -5,7 +5,7 @@ import ShopContent from "../(component)/ShopContent";
 export const metadata: Metadata = {
   title: "Collection",
   description:
-    "Shop Samyra ready-to-wear and hijab collections. Premium fabrics, modest silhouettes, made in small batches.",
+    "Shop Samyra ready-to-wear collections. Premium fabrics, modest silhouettes, made in small batches.",
 };
 
 function ShopSkeleton() {
@@ -41,7 +41,7 @@ export default function ShopPage({ searchParams }: PageProps<"/product">) {
           All pieces
         </h1>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-clay">
-          Ready-to-wear and hijabs, cut from premium fabrics and made in small
+          Ready-to-wear pieces, cut from premium fabrics and made in small
           batches.
         </p>
       </header>

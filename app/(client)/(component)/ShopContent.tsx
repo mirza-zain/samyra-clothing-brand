@@ -6,7 +6,6 @@ import { getProducts } from "@/app/lib/products";
 const categories = [
   { id: "all", label: "All Pieces" },
   { id: "clothes", label: "Clothing" },
-  { id: "hijabs", label: "Hijabs" },
   { id: "new-arrivals", label: "New Arrivals" },
 ] as const;
 

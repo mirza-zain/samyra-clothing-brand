@@ -13,9 +13,8 @@ const columns = [
   {
     title: "Shop",
     links: [
-      { name: "New Arrivals", href: "/product" },
+      { name: "New Arrivals", href: "/product?category=new-arrivals" },
       { name: "Clothing", href: "/product?category=clothes" },
-      { name: "Hijabs", href: "/product?category=hijabs" },
       { name: "All Pieces", href: "/product" },
     ],
   },
@@ -69,8 +68,8 @@ export default async function Footer() {
           </p>
 
           <p className="mt-6 max-w-xs text-sm leading-relaxed text-clay">
-            Premium clothing and hijabs for the modern modest wardrobe.
-            Designed in Karachi, worn everywhere.
+            Premium clothing for the modern modest wardrobe. Designed in
+            Karachi, worn everywhere.
           </p>
 
           <div className="mt-6 flex items-center gap-5">

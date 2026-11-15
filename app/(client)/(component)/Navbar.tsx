@@ -9,7 +9,7 @@ import { useCart } from "../context/CartContext";
 const primaryLinks = [
   { name: "New In", href: "/product?category=new-arrivals" },
   { name: "Clothing", href: "/product?category=clothes" },
-  { name: "Hijabs", href: "/product?category=hijabs" },
+  { name: "Our Story", href: "/#story" },
 ];
 
 const secondaryLinks = [
@@ -161,7 +161,7 @@ export default function Navbar() {
                 autoFocus
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
-                placeholder="Lawn suit, hijab, burgundy…"
+                placeholder="Lawn suit, kaftan, burgundy…"
                 className="w-full bg-transparent py-1 text-sm text-ink placeholder:text-clay/60 focus:outline-none"
               />
               <button

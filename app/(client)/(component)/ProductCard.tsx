@@ -21,7 +21,8 @@ const currency = new Intl.NumberFormat("en-PK", {
 
 const categoryLabel: Record<string, string> = {
   clothes: "Clothing",
-  hijabs: "Hijabs",
+  unstitched: "Unstitched",
+  accessories: "Accessories",
 };
 
 export default function ProductCard({
@@ -37,7 +38,7 @@ export default function ProductCard({
 
   return (
     <article className="group relative">
-      <div className="relative aspect-[3/4] overflow-hidden bg-blush">
+      <div className="relative aspect-[4/3] overflow-hidden bg-blush">
         <Link
           href={`/product/${id}`}
           className="absolute inset-0 z-10"

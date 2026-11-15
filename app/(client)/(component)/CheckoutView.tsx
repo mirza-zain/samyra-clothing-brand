@@ -4,7 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CldUploadWidget } from "next-cloudinary";
 import { Check, Copy, Loader2, Upload } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { bankDetails } from "@/app/lib/bank";
@@ -88,6 +87,8 @@ export default function CheckoutView({
   const [promoMessage, setPromoMessage] = useState("");
   const [promoLoading, setPromoLoading] = useState(false);
   const [receipt, setReceipt] = useState("");
+  const [receiptUploading, setReceiptUploading] = useState(false);
+  const [receiptError, setReceiptError] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<"bank_transfer" | "cod">(
     "bank_transfer",
   );
@@ -294,6 +295,46 @@ export default function CheckoutView({
 
   const preset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
   const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+
+  const uploadReceipt = async (file: File) => {
+    if (!cloudName || !preset) return;
+
+    setReceiptError("");
+    if (!file.type.startsWith("image/")) {
+      setReceiptError("Please upload an image file (JPG, PNG, or screenshot).");
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setReceiptError("Image is too large. Please upload a file under 10 MB.");
+      return;
+    }
+
+    setReceiptUploading(true);
+    try {
+      const body = new FormData();
+      body.append("file", file);
+      body.append("upload_preset", preset);
+
+      const response = await fetch(
+        `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
+        { method: "POST", body },
+      );
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok || !data?.secure_url) {
+        setReceiptError(
+          data?.error?.message || "Could not upload the receipt. Please try again.",
+        );
+        return;
+      }
+
+      setReceipt(data.secure_url as string);
+    } catch {
+      setReceiptError("Could not upload the receipt. Please try again.");
+    } finally {
+      setReceiptUploading(false);
+    }
+  };
 
   return (
     <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-10">
@@ -668,7 +709,10 @@ export default function CheckoutView({
                         <p className="text-xs text-ink">Receipt attached</p>
                         <button
                           type="button"
-                          onClick={() => setReceipt("")}
+                          onClick={() => {
+                            setReceipt("");
+                            setReceiptError("");
+                          }}
                           className="mt-1 text-[10px] uppercase tracking-[0.16em] text-clay underline underline-offset-4 hover:text-burgundy"
                         >
                           Replace
@@ -676,25 +720,36 @@ export default function CheckoutView({
                       </div>
                     </div>
                   ) : cloudName && preset ? (
-                    <CldUploadWidget
-                      uploadPreset={preset}
-                      onSuccess={(result) => {
-                        if (typeof result.info !== "string" && result.info?.secure_url) {
-                          setReceipt(result.info.secure_url);
-                        }
-                      }}
-                    >
-                      {({ open }) => (
-                        <button
-                          type="button"
-                          onClick={() => open()}
-                          className="mt-3 flex w-full items-center justify-center gap-2 border border-dashed border-line py-6 text-[11px] uppercase tracking-[0.18em] text-clay transition-colors hover:border-burgundy hover:text-burgundy"
-                        >
+                    <div className="mt-3">
+                      <label
+                        className={`flex w-full cursor-pointer items-center justify-center gap-2 border border-dashed border-line py-6 text-[11px] uppercase tracking-[0.18em] transition-colors ${
+                          receiptUploading
+                            ? "cursor-wait opacity-60"
+                            : "text-clay hover:border-burgundy hover:text-burgundy"
+                        }`}
+                      >
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="sr-only"
+                          disabled={receiptUploading}
+                          onChange={(event) => {
+                            const file = event.target.files?.[0];
+                            if (file) void uploadReceipt(file);
+                            event.target.value = "";
+                          }}
+                        />
+                        {receiptUploading ? (
+                          <Loader2 size={15} strokeWidth={1.5} className="animate-spin" />
+                        ) : (
                           <Upload size={15} strokeWidth={1.5} />
-                          Upload screenshot
-                        </button>
+                        )}
+                        {receiptUploading ? "Uploading…" : "Upload screenshot"}
+                      </label>
+                      {receiptError && (
+                        <p className="mt-2 text-xs text-burgundy">{receiptError}</p>
                       )}
-                    </CldUploadWidget>
+                    </div>
                   ) : (
                     <p className="mt-3 border border-dashed border-line px-4 py-5 text-xs text-clay">
                       Image uploads are not configured yet. Add
@@ -799,8 +854,10 @@ export default function CheckoutView({
               {submitting ? "Placing order…" : "Place order"}
             </button>
             <p className="mt-3 text-[11px] leading-relaxed text-clay">
-              By placing this order you agree to our exchange policy. All fields
-              marked * are required.
+              By placing this order you agree to our exchange policy: exchanges
+              are available from the Online Store ONLY for unused items with
+              labels/tags intact, and only for incorrect or faulty deliveries.
+              All fields marked * are required.
             </p>
           </div>
         </aside>

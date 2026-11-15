@@ -13,7 +13,6 @@ const COMMON_SIZES = ["XS", "S", "M", "L", "XL", "XXL", "One Size"];
 
 const CATEGORIES = [
   { value: "clothes", label: "Clothing" },
-  { value: "hijabs", label: "Hijabs" },
   { value: "unstitched", label: "Unstitched" },
   { value: "accessories", label: "Accessories" },
 ];

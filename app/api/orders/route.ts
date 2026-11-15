@@ -255,10 +255,20 @@ export async function POST(request: Request) {
     }
 
     // Decrement variant stock.
+    const variantsByProduct = new Map<
+      number,
+      Array<{ size: string; color?: string; stock: number; price?: number }>
+    >();
+
     for (const line of lines) {
       const product = rows.find((row) => row.id === line.productId);
       if (!product) continue;
-      const variants = (product.variants ?? []).map((variant) => {
+
+      const currentVariants =
+        variantsByProduct.get(line.productId) ??
+        (product.variants ?? []).map((variant) => ({ ...variant }));
+
+      const nextVariants = currentVariants.map((variant) => {
         const matches =
           variant.size === (line.size ?? variant.size) &&
           (line.color ? variant.color === line.color : true);
@@ -266,10 +276,15 @@ export async function POST(request: Request) {
           ? { ...variant, stock: Math.max(0, variant.stock - line.quantity) }
           : variant;
       });
+
+      variantsByProduct.set(line.productId, nextVariants);
+    }
+
+    for (const [productId, variants] of variantsByProduct) {
       await tx
         .update(products)
         .set({ variants })
-        .where(inArray(products.id, [line.productId]));
+        .where(inArray(products.id, [productId]));
     }
 
     return created;

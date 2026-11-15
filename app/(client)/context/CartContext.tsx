@@ -84,23 +84,25 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const addItem = useCallback((input: AddInput) => {
     const quantity = Math.max(1, input.quantity ?? 1);
     const key = itemKey(input.productId, input.size, input.color);
+    const maxStock = Math.max(0, Math.floor(input.maxStock));
+
+    if (maxStock <= 0) return;
 
     setItems((current) => {
       const existing = current.find((item) => item.key === key);
       if (existing) {
-        const nextQuantity = Math.min(
-          existing.quantity + quantity,
-          Math.max(1, input.maxStock),
-        );
+        const limit = Math.max(0, Math.floor(input.maxStock));
+        if (limit <= 0) return current.filter((item) => item.key !== key);
+        const nextQuantity = Math.min(existing.quantity + quantity, limit);
         return current.map((item) =>
           item.key === key
-            ? { ...item, quantity: nextQuantity, maxStock: input.maxStock }
+            ? { ...item, quantity: nextQuantity, maxStock: limit }
             : item,
         );
       }
       return [
         ...current,
-        { ...input, key, quantity: Math.min(quantity, Math.max(1, input.maxStock)) },
+        { ...input, maxStock, key, quantity: Math.min(quantity, maxStock) },
       ];
     });
 
@@ -110,17 +112,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const setQuantity = useCallback((key: string, quantity: number) => {
     setItems((current) =>
       current
-        .map((item) =>
-          item.key === key
-            ? {
-                ...item,
-                quantity: Math.max(
-                  0,
-                  Math.min(quantity, Math.max(1, item.maxStock)),
-                ),
-              }
-            : item,
-        )
+        .map((item) => {
+          if (item.key !== key) return item;
+          const limit = Math.max(0, Math.floor(item.maxStock));
+          if (limit <= 0) return { ...item, quantity: 0 };
+          return {
+            ...item,
+            quantity: Math.max(0, Math.min(quantity, limit)),
+          };
+        })
         .filter((item) => item.quantity > 0),
     );
   }, []);

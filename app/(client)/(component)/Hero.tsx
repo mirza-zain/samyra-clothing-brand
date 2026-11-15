@@ -1,89 +1,124 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const assurances = [
-  { label: "Nationwide delivery", note: "2–4 working days" },
-  { label: "Ethically sourced", note: "Premium fabrics" },
-  { label: "Easy exchanges", note: "Within 7 days" },
+const desktopSlides = [
+  "/images/desktopImages/desktop1.png",
+  "/images/desktopImages/desktop2.png",
+  "/images/desktopImages/desktop3.png",
 ];
 
+const mobileSlides = [
+  "/images/mobileImages/mob1.png",
+  "/images/mobileImages/mob2.png",
+  "/images/mobileImages/mbo3.png",
+];
+
+const slideLinks = ["/product?category=new-arrivals", "/product?category=clothes", "/product"];
+
 export default function Hero() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setIndex((current) => (current + 1) % desktopSlides.length);
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const go = (next: number) => {
+    setIndex((next + desktopSlides.length) % desktopSlides.length);
+  };
+
   return (
-    <section className="border-b border-line bg-ivory">
-      <div className="mx-auto max-w-[1500px]">
-        <div className="grid lg:grid-cols-2">
-          {/* Copy */}
-          <div className="order-2 flex items-center px-5 py-16 sm:px-8 lg:order-1 lg:px-14 lg:py-24 xl:px-20">
-            <div className="max-w-xl">
-              <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.28em] text-clay">
-                <span aria-hidden className="h-px w-10 bg-gold" />
-                Autumn / Winter 2026
-              </p>
-
-              <h1 className="mt-7 font-display text-[3.1rem] leading-[0.95] text-ink sm:text-7xl lg:text-[5rem] xl:text-[5.5rem]">
-                Elegance in
-                <br />
-                <em className="italic text-burgundy">every detail.</em>
-              </h1>
-
-              <p className="mt-7 max-w-md text-[15px] leading-relaxed text-clay">
-                Ready-to-wear and hijab collections cut from premium fabrics —
-                designed for the modern modest wardrobe, made to be worn for
-                years rather than seasons.
-              </p>
-
-              <div className="mt-10 flex flex-wrap items-center gap-x-9 gap-y-4">
-                <Link
-                  href="/product"
-                  className="group inline-flex items-center gap-3 bg-burgundy px-9 py-4 text-[11px] uppercase tracking-[0.22em] text-ivory transition-colors duration-300 hover:bg-burgundy-deep"
-                >
-                  Shop the collection
-                  <ArrowRight
-                    size={15}
-                    strokeWidth={1.5}
-                    className="transition-transform duration-300 group-hover:translate-x-1"
-                  />
-                </Link>
-                <Link
-                  href="#story"
-                  className="link-underline text-[11px] uppercase tracking-[0.22em] text-ink"
-                >
-                  Our story
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Image */}
-          <div className="relative order-1 min-h-[58vh] bg-blush lg:order-2 lg:min-h-[720px]">
-            <Image
-              src="/images/hero.jpg"
-              alt="Four women wearing pastel hijabs at golden hour"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-[50%_32%]"
-            />
-            <div className="absolute bottom-0 left-0 hidden items-center gap-3 bg-ivory/90 px-6 py-4 backdrop-blur-sm lg:flex">
-              <span aria-hidden className="h-px w-8 bg-gold" />
-              <span className="text-[10px] uppercase tracking-[0.24em] text-clay">
-                The A/W ’26 Edit
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Assurances */}
-        <div className="grid divide-y divide-line border-t border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {assurances.map((item) => (
-            <div key={item.label} className="px-6 py-5 sm:px-10">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-ink">
-                {item.label}
-              </p>
-              <p className="mt-1 text-xs text-clay">{item.note}</p>
+    <section className="bg-paper">
+      <div className="relative w-full overflow-hidden bg-blush">
+        {/* Full-screen responsive banner */}
+        <div className="relative h-[85vh] min-h-[420px] w-full sm:h-[90vh]">
+          {desktopSlides.map((src, slideIndex) => (
+            <div
+              key={src}
+              className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+                slideIndex === index ? "opacity-100" : "opacity-0"
+              }`}
+              aria-hidden={slideIndex !== index}
+            >
+              {/* Desktop image */}
+              <Image
+                src={src}
+                alt={`Samyra collection ${slideIndex + 1}`}
+                fill
+                priority={slideIndex === 0}
+                sizes="100vw"
+                className="hidden object-cover object-top md:block"
+              />
+              {/* Mobile image */}
+              <Image
+                src={mobileSlides[slideIndex]}
+                alt={`Samyra collection ${slideIndex + 1}`}
+                fill
+                priority={slideIndex === 0}
+                sizes="100vw"
+                className="object-cover object-top md:hidden"
+              />
             </div>
           ))}
+
+          {/* Overlay content */}
+          <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-5 pb-12 text-center text-ivory sm:pb-16 lg:pb-20">
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href={slideLinks[index]}
+                className="inline-flex items-center justify-center border border-ivory bg-ivory px-7 py-3 text-[11px] uppercase tracking-[0.22em] text-ink transition-colors duration-300 hover:bg-paper"
+              >
+                Shop now
+              </Link>
+              <Link
+                href="/product"
+                className="inline-flex items-center justify-center border border-ivory/70 bg-transparent px-7 py-3 text-[11px] uppercase tracking-[0.22em] text-ivory transition-colors duration-300 hover:bg-ivory/10"
+              >
+                View all
+              </Link>
+            </div>
+          </div>
+
+          {/* Prev / Next */}
+          <button
+            type="button"
+            onClick={() => go(index - 1)}
+            aria-label="Previous slide"
+            className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center border border-ivory/50 bg-ink/20 text-ivory backdrop-blur-sm transition hover:bg-ink/40 sm:left-5 sm:h-10 sm:w-10"
+          >
+            <ChevronLeft size={18} strokeWidth={1.5} />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(index + 1)}
+            aria-label="Next slide"
+            className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center border border-ivory/50 bg-ink/20 text-ivory backdrop-blur-sm transition hover:bg-ink/40 sm:right-5 sm:h-10 sm:w-10"
+          >
+            <ChevronRight size={18} strokeWidth={1.5} />
+          </button>
+
+          {/* Dots */}
+          <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 sm:bottom-6">
+            {desktopSlides.map((_, slideIndex) => (
+              <button
+                key={slideIndex}
+                type="button"
+                onClick={() => setIndex(slideIndex)}
+                aria-label={`Go to slide ${slideIndex + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  slideIndex === index
+                    ? "w-6 bg-ivory"
+                    : "w-1.5 bg-ivory/50 hover:bg-ivory/80"
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

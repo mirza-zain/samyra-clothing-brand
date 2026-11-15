@@ -112,8 +112,12 @@ export default function ContactPage() {
           </div>
 
           <p className="mt-8 max-w-xs text-xs leading-relaxed text-clay">
-            For exchanges and returns, please include your order number so we
-            can help you faster.
+            Exchange policy: Any product bought from Samyra&apos;s online store
+            can be exchanged from the &lsquo;Online Store ONLY&rsquo;, provided it
+            is unused and still has the label and tag in their original state. We
+            do not offer exchanges unless we deliver the incorrect order or the
+            product is faulty. This policy is applicable to local orders. Please
+            include your order number so we can help you faster.
           </p>
         </div>
 

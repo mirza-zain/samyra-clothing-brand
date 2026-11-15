@@ -1,0 +1,1 @@
+ALTER TABLE "store_settings" ADD COLUMN "international_fee" numeric DEFAULT '2500' NOT NULL;

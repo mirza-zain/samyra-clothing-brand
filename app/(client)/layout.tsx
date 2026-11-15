@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import Navbar from "./(component)/Navbar";
 import Footer from "./(component)/Footer";
+import CartDrawer from "./(component)/CartDrawer";
+import { CartProvider } from "./context/CartContext";
 
 export default function ClientLayout({
   children,
@@ -8,12 +10,15 @@ export default function ClientLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-full flex-col">
-      <Suspense fallback={<div className="h-20 w-full border-b border-line" />}>
-        <Navbar />
-      </Suspense>
-      <main className="flex-1">{children}</main>
-      <Footer />
-    </div>
+    <CartProvider>
+      <div className="flex min-h-full flex-col">
+        <Suspense fallback={<div className="h-20 w-full border-b border-line" />}>
+          <Navbar />
+        </Suspense>
+        <main className="flex-1">{children}</main>
+        <Footer />
+        <CartDrawer />
+      </div>
+    </CartProvider>
   );
 }

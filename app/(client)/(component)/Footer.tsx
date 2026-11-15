@@ -30,12 +30,7 @@ const columns = [
   },
   {
     title: "House",
-    links: [
-      { name: "Our Story", href: "/#story" },
-      { name: "Careers", href: "/contact" },
-      { name: "Press", href: "/contact" },
-      { name: "Stockists", href: "/contact" },
-    ],
+    links: [{ name: "Our Story", href: "/#story" }],
   },
 ];
 
@@ -75,7 +70,7 @@ export default async function Footer() {
 
           <p className="mt-6 max-w-xs text-sm leading-relaxed text-clay">
             Premium clothing and hijabs for the modern modest wardrobe.
-            Designed in Lahore, worn everywhere.
+            Designed in Karachi, worn everywhere.
           </p>
 
           <div className="mt-6 flex items-center gap-5">
@@ -119,7 +114,7 @@ export default async function Footer() {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-clay">
             <span className="flex items-center gap-2">
               <MapPin size={13} strokeWidth={1.5} className="text-gold" />
-              D.H.A, Lahore, Pakistan
+              Karachi, Pakistan
             </span>
             <span className="flex items-center gap-2">
               <Phone size={13} strokeWidth={1.5} className="text-gold" />

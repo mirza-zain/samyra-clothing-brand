@@ -1,15 +1,38 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Loader2 } from "lucide-react";
 
 export default function Newsletter() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    setSubmitted(true);
+    setError("");
+    setLoading(true);
+
+    try {
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        setError(data?.error ?? "Could not subscribe. Please try again.");
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setError("Could not subscribe. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -61,16 +84,22 @@ export default function Newsletter() {
                 </label>
                 <button
                   type="submit"
-                  className="group inline-flex items-center justify-center gap-2 bg-ivory px-8 py-3.5 text-[11px] uppercase tracking-[0.22em] text-burgundy transition-colors hover:bg-white"
+                  disabled={loading}
+                  className="group inline-flex items-center justify-center gap-2 bg-ivory px-8 py-3.5 text-[11px] uppercase tracking-[0.22em] text-burgundy transition-colors hover:bg-white disabled:opacity-60"
                 >
-                  Subscribe
-                  <ArrowRight
-                    size={14}
-                    strokeWidth={1.5}
-                    className="transition-transform duration-300 group-hover:translate-x-1"
-                  />
+                  {loading ? (
+                    <Loader2 size={14} className="animate-spin" />
+                  ) : (
+                    <ArrowRight
+                      size={14}
+                      strokeWidth={1.5}
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                    />
+                  )}
+                  {loading ? "Joining…" : "Subscribe"}
                 </button>
               </form>
+              {error && <p className="mt-3 text-xs text-ivory/80">{error}</p>}
               <p className="mt-4 text-[11px] text-ivory/60">
                 By subscribing you agree to our privacy policy. Unsubscribe any
                 time.

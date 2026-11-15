@@ -19,7 +19,7 @@ const details = [
   {
     icon: MapPin,
     label: "Studio",
-    value: "D.H.A, Lahore, Pakistan",
+    value: "Karachi, Pakistan",
   },
 ];
 
@@ -40,6 +40,13 @@ export default function ContactPage() {
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
+    const subject = encodeURIComponent(
+      form.order ? `Website enquiry · ${form.order}` : "Website enquiry",
+    );
+    const body = encodeURIComponent(
+      `${form.message}\n\n— ${form.name}\n${form.email}`,
+    );
+    window.location.href = `mailto:hello@samyra.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
   };
 
@@ -118,11 +125,13 @@ export default function ContactPage() {
                 <Check size={20} strokeWidth={1.5} />
               </span>
               <h2 className="mt-5 font-display text-3xl text-ink">
-                Message sent
+                Almost sent
               </h2>
               <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-clay">
-                Thank you, {form.name.split(" ")[0] || "friend"}. We&apos;ll get
-                back to you within one working day.
+                Your email app should open with the message ready to send to{" "}
+                <span className="text-ink">hello@samyra.com</span>. If it
+                doesn&apos;t, email us directly and we&apos;ll reply within one
+                working day.
               </p>
               <button
                 type="button"

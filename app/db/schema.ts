@@ -118,6 +118,25 @@ export const deliveryCharges = pgTable("delivery_charges", {
   active: boolean("active").notNull().default(true),
 });
 
+/**
+ * Single-row store configuration (id = 1).
+ * `freeDeliveryThreshold` is null when delivery is never free automatically;
+ * set `deliveryFee` to 0 for free delivery on every order.
+ */
+export const storeSettings = pgTable("store_settings", {
+  id: integer("id").primaryKey().default(1),
+  deliveryFee: numeric("delivery_fee").notNull().default("250"),
+  internationalFee: numeric("international_fee").notNull().default("2500"),
+  freeDeliveryThreshold: numeric("free_delivery_threshold"),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const newsletterSubscribers = pgTable("newsletter_subscribers", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull().unique(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
 export const pushSubscriptions = pgTable("push_subscriptions", {
   id: serial("id").primaryKey(),
   userId: text("user_id")

@@ -39,7 +39,12 @@ export default function NotificationToggle() {
 
       const registration = await navigator.serviceWorker.register("/push-sw.js");
       const subscription = await registration.pushManager.getSubscription();
-      setStatus(subscription ? "enabled" : "ready");
+      if (subscription) {
+        setStatus("enabled");
+        setMessage("Enabled on this browser.");
+      } else {
+        setStatus("ready");
+      }
     };
 
     checkSupport().catch(() => {
@@ -61,18 +66,29 @@ export default function NotificationToggle() {
         return;
       }
 
-      const permission = await Notification.requestPermission();
+      const permission =
+        Notification.permission === "granted"
+          ? "granted"
+          : await Notification.requestPermission();
+
       if (permission !== "granted") {
         setStatus("ready");
-        setMessage("Notifications are blocked. Allow them in browser settings.");
+        setMessage(
+          permission === "denied"
+            ? "Notifications are blocked. Allow them in your browser site settings, then try again."
+            : "Permission was not granted. Try again and allow notifications when prompted.",
+        );
         return;
       }
 
       const registration = await navigator.serviceWorker.ready;
-      const subscription = await registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: decodeVapidKey(data.publicKey),
-      });
+      let subscription = await registration.pushManager.getSubscription();
+      if (!subscription) {
+        subscription = await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: decodeVapidKey(data.publicKey),
+        });
+      }
 
       const saveResponse = await fetch("/api/push-subscriptions", {
         method: "POST",
@@ -82,6 +98,9 @@ export default function NotificationToggle() {
 
       if (!saveResponse.ok) throw new Error("Unable to save notification settings.");
       setStatus("enabled");
+      setMessage(
+        "Enabled on this browser. If no prompt appeared, permission was already allowed for this site.",
+      );
     } catch (error) {
       setStatus("ready");
       setMessage(
@@ -98,20 +117,18 @@ export default function NotificationToggle() {
     try {
       const registration = await navigator.serviceWorker.ready;
       const subscription = await registration.pushManager.getSubscription();
-      if (!subscription) {
-        setStatus("ready");
-        return;
+      if (subscription) {
+        const response = await fetch("/api/push-subscriptions", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ endpoint: subscription.endpoint }),
+        });
+        if (!response.ok) throw new Error("Unable to disable notifications.");
+        await subscription.unsubscribe();
       }
 
-      const response = await fetch("/api/push-subscriptions", {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ endpoint: subscription.endpoint }),
-      });
-      if (!response.ok) throw new Error("Unable to disable notifications.");
-
-      await subscription.unsubscribe();
       setStatus("ready");
+      setMessage("Notifications turned off for this browser.");
     } catch (error) {
       setMessage(
         error instanceof Error ? error.message : "Unable to disable notifications.",
@@ -127,8 +144,11 @@ export default function NotificationToggle() {
         <p className="text-[11px] uppercase tracking-[0.18em] text-clay">
           Notifications
         </p>
-        <p className="mt-1 text-sm text-ink">Browser alerts for new orders</p>
-        {message && <p className="mt-2 text-xs text-burgundy">{message}</p>}
+        <p className="mt-1 text-sm text-ink">
+          Browser alerts for new orders
+          {status === "enabled" ? " · On" : ""}
+        </p>
+        {message && <p className="mt-2 text-xs text-clay">{message}</p>}
       </div>
       {status === "enabled" ? (
         <button
@@ -137,7 +157,7 @@ export default function NotificationToggle() {
           disabled={busy}
           className="border border-line bg-ivory px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-ink transition-colors hover:border-burgundy hover:text-burgundy disabled:opacity-50"
         >
-          {busy ? "Updating…" : "Notifications on"}
+          {busy ? "Updating…" : "Disable notifications"}
         </button>
       ) : status === "unavailable" ? (
         <span className="text-xs text-clay">

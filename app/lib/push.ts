@@ -1,4 +1,4 @@
-import webpush from "web-push";
+import { sendNotification, setVapidDetails } from "web-push";
 import { eq } from "drizzle-orm";
 import { db } from "@/app/lib/db";
 import { pushSubscriptions, user } from "@/app/db/schema";
@@ -11,7 +11,7 @@ function configureWebPush() {
 
   if (!publicKey || !privateKey) return false;
 
-  webpush.setVapidDetails(subject, publicKey, privateKey);
+  setVapidDetails(subject, publicKey, privateKey);
   return true;
 }
 
@@ -48,7 +48,7 @@ export async function sendNewOrderNotification(order: {
   await Promise.allSettled(
     subscriptions.map(async (subscription) => {
       try {
-        await webpush.sendNotification(
+        await sendNotification(
           {
             endpoint: subscription.endpoint,
             keys: { p256dh: subscription.p256dh, auth: subscription.auth },

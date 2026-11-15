@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Search } from "lucide-react";
-import { products } from "./products";
 import ProductCard from "./ProductCard";
+import { getProducts } from "@/app/lib/products";
 
 const categories = [
   { id: "all", label: "All Pieces" },
@@ -21,31 +21,22 @@ export default async function ShopContent({
 }) {
   const params = await searchParams;
   const category = first(params.category) ?? "all";
-  const query = (first(params.q) ?? "").trim().toLowerCase();
-
-  const filtered = products.filter((product) => {
-    const matchesCategory =
-      category === "all" ||
-      (category === "new-arrivals" ? product.isNew : product.category === category);
-
-    const matchesQuery =
-      query.length === 0 ||
-      product.name.toLowerCase().includes(query) ||
-      product.description.toLowerCase().includes(query);
-
-    return matchesCategory && matchesQuery;
-  });
-
-  const categoryHref = (id: string) =>
-    id === "all" ? "/product" : `/product?category=${id}`;
+  const query = (first(params.q) ?? "").trim();
 
   const activeCategory = categories.some((item) => item.id === category)
     ? category
     : "all";
 
+  const filtered = await getProducts({
+    category: activeCategory,
+    query,
+  });
+
+  const categoryHref = (id: string) =>
+    id === "all" ? "/product" : `/product?category=${id}`;
+
   return (
     <>
-      {/* Controls */}
       <div className="flex flex-col gap-6 py-8 lg:flex-row lg:items-center lg:justify-between">
         <nav
           aria-label="Filter by category"
@@ -110,7 +101,6 @@ export default async function ShopContent({
         </div>
       </div>
 
-      {/* Grid */}
       <div className="pb-20 lg:pb-28">
         {filtered.length === 0 ? (
           <div className="border border-line px-6 py-24 text-center">
@@ -135,7 +125,7 @@ export default async function ShopContent({
                 price={product.price}
                 image={product.image}
                 category={product.category}
-                isSoldOut={product.isSoldOut}
+                isSoldOut={product.totalStock <= 0}
                 isNew={product.isNew}
               />
             ))}
@@ -143,7 +133,7 @@ export default async function ShopContent({
         )}
 
         <p className="mt-16 border-t border-line pt-6 text-center text-[10px] uppercase tracking-[0.2em] text-clay">
-          Free delivery over Rs 5,000 · Nationwide shipping
+          Nationwide shipping · 2–4 working days
         </p>
       </div>
     </>

@@ -32,7 +32,7 @@ export default function StorySection() {
             <em className="italic text-burgundy">worn with purpose.</em>
           </h2>
           <p className="mt-7 text-[15px] leading-relaxed text-clay">
-            Samyra began in Lahore with a simple belief: modest fashion should
+            Samyra began in Karachi with a simple belief: modest fashion should
             never ask you to choose between comfort and elegance. Every piece is
             cut from fabrics we would wear ourselves, in silhouettes designed to
             move with you — from quiet mornings to the occasions that matter.

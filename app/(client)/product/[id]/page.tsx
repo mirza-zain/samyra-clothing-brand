@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { products } from "../../(component)/products";
+import { connection } from "next/server";
 import ProductDetailClient from "../../(component)/ProductDetailClient";
 import ProductCard from "../../(component)/ProductCard";
+import { getProductById, getRelatedProducts } from "@/app/lib/products";
 
-export async function generateStaticParams() {
-  return products.map((product) => ({ id: product.id }));
-}
+export const instant = false;
 
 export async function generateMetadata({
   params,
@@ -15,7 +14,13 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const product = products.find((item) => item.id === id);
+  const productId = Number(id);
+
+  if (!Number.isInteger(productId)) {
+    return { title: "Piece not found" };
+  }
+
+  const product = await getProductById(productId);
 
   if (!product) {
     return { title: "Piece not found" };
@@ -24,6 +29,11 @@ export async function generateMetadata({
   return {
     title: product.name,
     description: product.description,
+    openGraph: {
+      title: product.name,
+      description: product.description,
+      images: product.image ? [{ url: product.image }] : undefined,
+    },
   };
 }
 
@@ -32,16 +42,21 @@ export default async function ProductDetail({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await connection();
   const { id } = await params;
-  const product = products.find((item) => item.id === id);
+  const productId = Number(id);
+
+  if (!Number.isInteger(productId)) {
+    notFound();
+  }
+
+  const product = await getProductById(productId);
 
   if (!product) {
     notFound();
   }
 
-  const related = products
-    .filter((item) => item.category === product.category && item.id !== product.id)
-    .slice(0, 4);
+  const related = await getRelatedProducts(product.category, product.id, 4);
 
   return (
     <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-10">
@@ -73,9 +88,7 @@ export default async function ProductDetail({
         <section className="mt-20 border-t border-line pt-12 lg:mt-28 lg:pt-16">
           <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.28em] text-clay">
-                Continue
-              </p>
+              <p className="text-[10px] uppercase tracking-[0.28em] text-clay">Continue</p>
               <h2 className="mt-3 font-display text-3xl leading-none text-ink lg:text-4xl">
                 You may also like
               </h2>
@@ -97,7 +110,7 @@ export default async function ProductDetail({
                 price={item.price}
                 image={item.image}
                 category={item.category}
-                isSoldOut={item.isSoldOut}
+                isSoldOut={item.totalStock <= 0}
                 isNew={item.isNew}
               />
             ))}

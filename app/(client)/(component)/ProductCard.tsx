@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Heart } from "lucide-react";
 
 interface ProductCardProps {
-  id: string;
+  id: number | string;
   name: string;
   price: number;
   image: string;

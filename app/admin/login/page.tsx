@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/app/lib/auth-client";
 
@@ -39,7 +40,7 @@ export default function AdminLoginPage() {
         <p className="text-[10px] uppercase tracking-[0.28em] text-clay">
           Samyra
         </p>
-        <h1 className="mt-3 font-display text-3xl text-ink">Admin sign in</h1>
+        <h1 className="mt-3 font-sans font-semibold text-3xl tracking-tight text-ink">Admin sign in</h1>
 
         {error && (
           <p className="mt-4 border border-burgundy/20 bg-burgundy/5 px-3 py-2 text-sm text-burgundy">
@@ -80,6 +81,16 @@ export default function AdminLoginPage() {
             {loading ? "Signing in…" : "Sign in"}
           </button>
         </form>
+
+        <p className="mt-6 text-center text-[11px] text-clay">
+          First time?{" "}
+          <Link
+            href="/admin/setup"
+            className="text-ink underline decoration-line underline-offset-4 hover:text-burgundy"
+          >
+            Create the admin account
+          </Link>
+        </p>
       </div>
     </main>
   );

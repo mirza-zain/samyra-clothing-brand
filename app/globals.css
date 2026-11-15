@@ -7,8 +7,8 @@
   --color-ink: #1a1613;
   --color-burgundy: #661013;
   --color-burgundy-deep: #4c0b0e;
-  --color-clay: #7c6e62;
-  --color-line: #e2d9cb;
+  --color-clay: #63574c;
+  --color-line: #ddd2c3;
   --color-gold: #b08d57;
   --color-blush: #ebe0d3;
 
@@ -21,7 +21,7 @@
   --color-rose: #661013;
   --color-rose-dark: #4c0b0e;
   --color-sage: #8a9a8b;
-  --color-border: #e2d9cb;
+  --color-border: #ddd2c3;
   --color-samyra-cream: #f7f3eb;
   --color-samyra-cream-dark: #efe8dc;
   --color-samyra-charcoal: #1a1613;
@@ -29,7 +29,7 @@
   --color-samyra-rose-dark: #4c0b0e;
   --color-samyra-sage: #8a9a8b;
   --color-samyra-gold: #b08d57;
-  --color-samyra-border: #e2d9cb;
+  --color-samyra-border: #ddd2c3;
 
   /* Typography */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

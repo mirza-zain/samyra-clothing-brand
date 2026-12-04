@@ -17,12 +17,52 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://samyraa.vercel.app"),
   title: {
-    default: "Samyra — Modest Clothing",
+    default: "Samyra — Modern Eastern Wear",
     template: "%s — Samyra",
   },
   description:
-    "Premium ready-to-wear collections for the modern modest wardrobe. Elegance in every detail.",
+    "Ready-to-wear luxury basics and modern Eastern wear in rich burgundy, chocolate brown, and ivory. Custom orders available, delivering across Pakistan and worldwide.",
+  keywords: [
+    "Samyra",
+    "Modern Eastern Wear",
+    "Modest Clothing Pakistan",
+    "Luxury Basics",
+    "Kurta Sets",
+    "Ready to Wear Pakistan",
+    "Custom Eastern Wear",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://samyraa.vercel.app",
+    siteName: "Samyra",
+    title: "Samyra — Modern Eastern Wear",
+    description:
+      "Ready-to-wear luxury basics and modern Eastern wear. Custom orders available, delivering across Pakistan and worldwide.",
+    images: [
+      {
+        url: "/images/story-banner.jpg",
+        width: 1200,
+        height: 675,
+        alt: "Samyra — Modern Eastern Wear",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Samyra — Modern Eastern Wear",
+    description:
+      "Ready-to-wear luxury basics and modern Eastern wear. Delivering across Pakistan and worldwide.",
+    images: ["/images/story-banner.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

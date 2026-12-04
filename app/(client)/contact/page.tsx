@@ -7,19 +7,19 @@ const details = [
   {
     icon: Mail,
     label: "Email",
-    value: "hello@samyra.com",
-    href: "mailto:hello@samyra.com",
+    value: "Samyra.pk@gmail.com",
+    href: "mailto:Samyra.pk@gmail.com",
   },
   {
     icon: Phone,
-    label: "Phone",
-    value: "+92 300 0000000",
-    href: "tel:+923000000000",
+    label: "Instagram",
+    value: "@samyraofficial._",
+    href: "https://instagram.com/samyraofficial._",
   },
   {
     icon: MapPin,
     label: "Studio",
-    value: "Karachi, Pakistan",
+    value: "Karachi, Pakistan · Delivering Worldwide",
   },
 ];
 
@@ -46,7 +46,7 @@ export default function ContactPage() {
     const body = encodeURIComponent(
       `${form.message}\n\n— ${form.name}\n${form.email}`,
     );
-    window.location.href = `mailto:hello@samyra.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:Samyra.pk@gmail.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
   };
 

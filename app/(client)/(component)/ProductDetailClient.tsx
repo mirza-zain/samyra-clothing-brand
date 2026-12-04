@@ -337,11 +337,20 @@ export default function ProductDetailClient({
             )}
           </button>
 
+          <a
+            href="https://instagram.com/samyraofficial._"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex w-full items-center justify-center gap-3 border border-burgundy/40 px-8 py-4 text-[11px] uppercase tracking-[0.22em] text-burgundy transition-colors hover:border-burgundy hover:bg-burgundy/5"
+          >
+            Order on Instagram (@samyraofficial._)
+          </a>
+
           <Link
             href="/contact"
-            className="flex w-full items-center justify-center gap-3 border border-line px-8 py-4 text-[11px] uppercase tracking-[0.22em] text-ink transition-colors hover:border-burgundy hover:text-burgundy"
+            className="flex w-full items-center justify-center gap-3 border border-line px-8 py-3.5 text-[11px] uppercase tracking-[0.22em] text-ink transition-colors hover:border-burgundy hover:text-burgundy"
           >
-            Ask about this piece
+            Request custom order / Enquire
           </Link>
         </div>
 

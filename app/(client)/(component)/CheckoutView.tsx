@@ -18,10 +18,10 @@ import { COUNTRIES, isPakistanCountry } from "@/app/lib/countries";
 type Promo = { code: string; discount: number; label: string } | null;
 
 const inputClass =
-  "w-full border-b border-line bg-transparent py-2.5 text-sm text-ink placeholder:text-clay/60 transition-colors focus:border-burgundy focus:outline-none disabled:opacity-50";
+  "mt-1.5 w-full rounded-sm border border-line bg-white/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-clay/60 transition-colors focus:border-burgundy focus:bg-white/90 focus:outline-none disabled:opacity-50";
 
 const selectClass =
-  "w-full border-b border-line bg-transparent py-2.5 text-sm text-ink transition-colors focus:border-burgundy focus:outline-none";
+  "mt-1.5 w-full rounded-sm border border-line bg-white/60 px-3 py-2.5 text-sm text-ink transition-colors focus:border-burgundy focus:bg-white/90 focus:outline-none";
 
 const OTHER_CITY_VALUE = "__other__";
 
@@ -337,31 +337,63 @@ export default function CheckoutView({
   };
 
   return (
-    <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-10">
-      <header className="border-b border-line py-12 lg:py-16">
-        <p className="text-[10px] uppercase tracking-[0.28em] text-clay">
-          Checkout
-        </p>
-        <h1 className="mt-3 font-display text-5xl leading-none text-ink lg:text-6xl">
-          Complete your order
-        </h1>
-        <p className="mt-4 max-w-md text-sm leading-relaxed text-clay">
-          Pay by bank transfer and upload the receipt. We confirm every order
-          manually — usually within one working day.
-        </p>
+    <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
+      <header className="border-b border-line py-10 lg:py-14">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.28em] text-burgundy/80">
+              Checkout
+            </p>
+            <h1 className="mt-2.5 font-display text-4xl leading-none text-ink sm:text-5xl">
+              Complete your <em className="italic">order</em>
+            </h1>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-clay">
+              Fill in your delivery details below, pay by bank transfer (or cash
+              on delivery in Karachi), and upload your receipt.
+            </p>
+          </div>
+          <a
+            href="https://instagram.com/samyraofficial._"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="self-start border border-line bg-paper px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] text-ink transition-colors hover:border-burgundy hover:text-burgundy sm:self-auto"
+          >
+            Or order via Instagram @samyraofficial._
+          </a>
+        </div>
       </header>
+
+      {/* Mobile quick order bar */}
+      <div className="mt-6 flex items-center justify-between border border-line bg-paper px-4 py-3 lg:hidden">
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.18em] text-clay">
+            Order total ({items.reduce((sum, item) => sum + item.quantity, 0)}{" "}
+            {items.reduce((sum, item) => sum + item.quantity, 0) === 1
+              ? "piece"
+              : "pieces"}
+            )
+          </p>
+          <p className="font-display text-xl text-ink">{formatPrice(total)}</p>
+        </div>
+        <a
+          href="#order-summary"
+          className="text-[10px] uppercase tracking-[0.18em] text-burgundy underline underline-offset-4"
+        >
+          View summary ↓
+        </a>
+      </div>
 
       <form
         noValidate
         onSubmit={submit}
-        className="grid gap-14 py-12 lg:grid-cols-12 lg:gap-16 lg:py-16"
+        className="grid gap-10 py-8 lg:grid-cols-12 lg:gap-12 lg:py-14"
       >
-        <div className="space-y-10 lg:col-span-7">
-          <section>
-            <h2 className="text-[11px] uppercase tracking-[0.2em] text-ink">
+        <div className="space-y-8 lg:col-span-7">
+          <section className="border border-line bg-paper/70 p-5 sm:p-7">
+            <h2 className="border-b border-line pb-3 text-[11px] font-medium uppercase tracking-[0.2em] text-burgundy">
               1 · Delivery details
             </h2>
-            <div className="mt-5 grid gap-6 sm:grid-cols-2">
+            <div className="mt-5 grid gap-5 sm:grid-cols-2">
               <label className="block">
                 <span className="text-[10px] uppercase tracking-[0.18em] text-clay">
                   First name <span className="text-burgundy">*</span>
@@ -583,17 +615,17 @@ export default function CheckoutView({
             </div>
           </section>
 
-          <section>
-            <h2 className="text-[11px] uppercase tracking-[0.2em] text-ink">
-              2 · Payment
+          <section className="border border-line bg-paper/70 p-5 sm:p-7">
+            <h2 className="border-b border-line pb-3 text-[11px] font-medium uppercase tracking-[0.2em] text-burgundy">
+              2 · Payment method &amp; receipt
             </h2>
 
             <div className="mt-5 space-y-3">
               <label
                 className={`flex cursor-pointer items-start gap-3 border p-4 transition-colors ${
                   activePaymentMethod === "bank_transfer"
-                    ? "border-burgundy bg-burgundy/5"
-                    : "border-line hover:border-burgundy/40"
+                    ? "border-burgundy bg-white/55"
+                    : "border-line bg-white/25 hover:border-burgundy/40"
                 }`}
               >
                 <input
@@ -722,10 +754,10 @@ export default function CheckoutView({
                   ) : cloudName && preset ? (
                     <div className="mt-3">
                       <label
-                        className={`flex w-full cursor-pointer items-center justify-center gap-2 border border-dashed border-line py-6 text-[11px] uppercase tracking-[0.18em] transition-colors ${
+                        className={`flex w-full cursor-pointer items-center justify-center gap-2 border border-dashed border-burgundy/45 bg-white/55 py-6 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors ${
                           receiptUploading
                             ? "cursor-wait opacity-60"
-                            : "text-clay hover:border-burgundy hover:text-burgundy"
+                            : "text-burgundy hover:border-burgundy hover:bg-white/80"
                         }`}
                       >
                         <input
@@ -765,9 +797,11 @@ export default function CheckoutView({
           </section>
         </div>
 
-        <aside className="lg:col-span-5">
-          <div className="border border-line bg-paper p-6 lg:sticky lg:top-28">
-            <h2 className="font-display text-2xl text-ink">Order summary</h2>
+        <aside id="order-summary" className="lg:col-span-5">
+          <div className="border border-line bg-paper p-5 sm:p-7 lg:sticky lg:top-24">
+            <h2 className="border-b border-line pb-3 font-display text-2xl text-ink">
+              Order summary
+            </h2>
 
             <ul className="mt-5 divide-y divide-line">
               {items.map((item) => (
@@ -802,7 +836,7 @@ export default function CheckoutView({
                     type="button"
                     onClick={applyPromo}
                     disabled={promoLoading || !promoInput}
-                    className="shrink-0 border border-line px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink transition-colors hover:border-burgundy hover:text-burgundy disabled:opacity-40"
+                    className="mt-1.5 shrink-0 border border-burgundy/40 bg-white/50 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.16em] text-burgundy transition-colors hover:border-burgundy hover:bg-burgundy hover:text-ivory disabled:opacity-40"
                   >
                     {promoLoading ? "…" : "Apply"}
                   </button>

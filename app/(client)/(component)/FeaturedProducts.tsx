@@ -8,20 +8,22 @@ export default async function FeaturedProducts() {
   const featured = await getProducts({ limit: 8 });
 
   return (
-    <section id="new-arrivals" className="border-t border-line bg-paper py-16 lg:py-24">
-      <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-10">
-        <header className="flex flex-col gap-5 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
+    <section id="shop" className="bg-paper py-16 lg:py-24">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
+        <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.28em] text-clay">New in</p>
-            <h2 className="mt-3 font-display text-4xl leading-none text-ink lg:text-5xl">
-              New arrivals
+            <p className="text-[10px] uppercase tracking-[0.28em] text-burgundy/80">
+              The First Collection
+            </p>
+            <h2 className="mt-2.5 font-display text-4xl font-normal leading-none text-ink sm:text-5xl">
+              Shop the <em className="italic">edit</em>
             </h2>
           </div>
           <Link
             href="/product"
-            className="link-underline self-start text-[11px] uppercase tracking-[0.2em] text-ink sm:self-auto"
+            className="link-underline self-start text-[11px] uppercase tracking-[0.2em] text-ink/80 transition-colors hover:text-burgundy sm:self-auto"
           >
-            Shop all
+            View all pieces
           </Link>
         </header>
 
@@ -30,7 +32,7 @@ export default async function FeaturedProducts() {
             New pieces are being added — check back shortly.
           </p>
         ) : (
-          <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-y-12">
             {featured.map((product) => (
               <ProductCard
                 key={product.id}

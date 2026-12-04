@@ -2,17 +2,24 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import { useCart } from "../context/CartContext";
+import { LotusMark } from "./SamyraLogo";
 
-const primaryLinks = [
-  { name: "New In", href: "/product?category=new-arrivals" },
-  { name: "Clothing", href: "/product?category=clothes" },
-  { name: "Our Story", href: "/#story" },
+const navLinks = [
+  { name: "Shop", href: "/#shop" },
+  { name: "Story", href: "/#story" },
+  { name: "Order", href: "/#how-to-order" },
+  { name: "Contact", href: "/#contact" },
 ];
 
-const secondaryLinks = [
+const drawerLinks = [
+  { name: "Shop the Edit", href: "/#shop" },
+  { name: "All Pieces", href: "/product" },
+  { name: "Our Story", href: "/#story" },
+  { name: "How to Order", href: "/#how-to-order" },
+  { name: "Policies", href: "/#policies" },
   { name: "Track Order", href: "/track" },
   { name: "Contact", href: "/contact" },
 ];
@@ -22,7 +29,6 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
   const router = useRouter();
   const { count, openCart, hydrated } = useCart();
 
@@ -50,60 +56,36 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Announcement */}
-      <div className="bg-burgundy text-ivory">
-        <div className="mx-auto flex h-9 max-w-[1500px] items-center justify-center gap-3 px-4 text-[10px] uppercase tracking-[0.22em]">
-          <span className="hidden text-ivory/70 sm:inline">
-            Delivery calculated at checkout
-          </span>
-          <span className="hidden text-ivory/30 sm:inline">•</span>
-          <span>Nationwide shipping across Pakistan</span>
-        </div>
-      </div>
-
       <header
-        className={`sticky top-0 z-40 border-b border-line bg-ivory/95 backdrop-blur-md transition-shadow duration-300 ${
-          scrolled ? "shadow-[0_1px_24px_rgba(26,22,19,0.07)]" : ""
+        className={`sticky top-0 z-40 border-b border-ivory/10 bg-burgundy text-sand transition-shadow duration-300 ${
+          scrolled ? "shadow-[0_4px_24px_rgba(26,10,12,0.28)]" : ""
         }`}
       >
-        <div className="relative mx-auto flex h-20 max-w-[1500px] items-center justify-between px-5 sm:px-8 lg:h-24 lg:px-10">
-          {/* Desktop navigation */}
-          <nav className="hidden items-center gap-9 lg:flex">
-            {primaryLinks.map((link) => (
+        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:h-20 sm:px-8 lg:px-10">
+          {/* Brand mark + wordmark */}
+          <Link
+            href="/"
+            aria-label="Samyra home"
+            className="flex flex-col items-center text-sand transition-opacity hover:opacity-85"
+          >
+            <LotusMark className="h-5 w-auto sm:h-6" />
+            <span className="mt-0.5 font-display text-[11px] tracking-[0.22em] sm:text-xs">
+              SAMYRA
+            </span>
+          </Link>
+
+          {/* Navigation links */}
+          <nav className="flex items-center gap-3.5 sm:gap-7 lg:gap-9">
+            {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className={`text-[11px] uppercase tracking-[0.18em] transition-colors duration-200 ${
-                  pathname === link.href
-                    ? "text-burgundy"
-                    : "text-ink/70 hover:text-burgundy"
-                }`}
+                className="text-[10px] uppercase tracking-[0.16em] text-sand/85 transition-colors hover:text-ivory sm:text-[11px] sm:tracking-[0.2em]"
               >
                 {link.name}
               </Link>
             ))}
           </nav>
-
-          {/* Mobile menu trigger */}
-          <button
-            type="button"
-            onClick={() => setMenuOpen(true)}
-            aria-label="Open menu"
-            className="-ml-2 flex h-10 w-10 items-center justify-center text-ink transition-colors hover:text-burgundy lg:hidden"
-          >
-            <Menu size={22} strokeWidth={1.5} />
-          </button>
-
-          {/* Wordmark */}
-          <Link
-            href="/"
-            aria-label="Samyra home"
-            className="absolute left-1/2 -translate-x-1/2"
-          >
-            <span className="pl-[0.4em] font-display text-[26px] tracking-[0.4em] text-burgundy transition-opacity hover:opacity-80 lg:text-[30px]">
-              SAMYRA
-            </span>
-          </Link>
 
           {/* Actions */}
           <div className="flex items-center gap-1 sm:gap-2">
@@ -111,22 +93,32 @@ export default function Navbar() {
               type="button"
               aria-label="Search pieces"
               onClick={() => setSearchOpen(true)}
-              className="hidden h-10 w-10 items-center justify-center text-ink/70 transition-colors hover:text-burgundy sm:flex"
+              className="hidden h-9 w-9 items-center justify-center text-sand/80 transition-colors hover:text-ivory sm:flex"
             >
-              <Search size={19} strokeWidth={1.5} />
+              <Search size={17} strokeWidth={1.5} />
             </button>
+
             <button
               type="button"
-              aria-label={`Open cart${hydrated && count > 0 ? ` (${count} items)` : ""}`}
+              aria-label={`Open bag${hydrated && count > 0 ? ` (${count} items)` : ""}`}
               onClick={openCart}
-              className="relative flex h-10 items-center justify-center px-2 text-ink transition-colors hover:text-burgundy"
+              className="relative flex h-9 items-center justify-center px-1.5 text-sand/90 transition-colors hover:text-ivory"
             >
-              <ShoppingBag size={20} strokeWidth={1.5} />
+              <ShoppingBag size={18} strokeWidth={1.5} />
               {hydrated && count > 0 && (
-                <span className="absolute -right-0.5 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-burgundy px-1 text-[9px] font-medium leading-none text-ivory">
+                <span className="absolute -right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-sand px-1 text-[9px] font-medium leading-none text-burgundy">
                   {count}
                 </span>
               )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open menu"
+              className="flex h-9 w-9 items-center justify-center text-sand/85 transition-colors hover:text-ivory lg:hidden"
+            >
+              <Menu size={19} strokeWidth={1.5} />
             </button>
           </div>
         </div>
@@ -139,7 +131,7 @@ export default function Navbar() {
             type="button"
             aria-label="Close search"
             onClick={() => setSearchOpen(false)}
-            className="absolute inset-0 bg-ink/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
           />
           <div className="relative mx-auto mt-24 w-[calc(100%-2rem)] max-w-xl border border-line bg-ivory p-6 sm:p-8">
             <div className="flex items-center justify-between gap-4">
@@ -155,13 +147,16 @@ export default function Navbar() {
                 <X size={18} strokeWidth={1.5} />
               </button>
             </div>
-            <form onSubmit={submitSearch} className="mt-5 flex items-center gap-3 border-b border-line pb-3 focus-within:border-burgundy">
+            <form
+              onSubmit={submitSearch}
+              className="mt-5 flex items-center gap-3 border-b border-line pb-3 focus-within:border-burgundy"
+            >
               <Search size={17} strokeWidth={1.5} className="text-clay" />
               <input
                 autoFocus
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
-                placeholder="Lawn suit, kaftan, burgundy…"
+                placeholder="Burgundy kurta, chocolate kurta…"
                 className="w-full bg-transparent py-1 text-sm text-ink placeholder:text-clay/60 focus:outline-none"
               />
               <button
@@ -185,34 +180,37 @@ export default function Navbar() {
             type="button"
             aria-label="Close menu"
             onClick={() => setMenuOpen(false)}
-            className="absolute inset-0 bg-ink/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
           />
-          <div className="animate-slide-in-left absolute inset-y-0 left-0 flex w-full max-w-sm flex-col bg-ivory">
-            <div className="flex items-center justify-between border-b border-line px-6 py-5">
-              <span className="font-display text-xl tracking-[0.4em] text-burgundy">
-                SAMYRA
-              </span>
+          <div className="animate-slide-in-left absolute inset-y-0 left-0 flex w-full max-w-sm flex-col bg-burgundy text-sand">
+            <div className="flex items-center justify-between border-b border-ivory/15 px-6 py-5">
+              <div className="flex items-center gap-2.5">
+                <LotusMark className="h-6 w-auto" />
+                <span className="font-display text-lg tracking-[0.3em]">
+                  SAMYRA
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close menu"
-                className="flex h-9 w-9 items-center justify-center text-ink transition-colors hover:text-burgundy"
+                className="flex h-9 w-9 items-center justify-center text-sand/80 transition-colors hover:text-ivory"
               >
                 <X size={20} strokeWidth={1.5} />
               </button>
             </div>
 
-            <nav className="flex-1 px-6 py-8">
-              <ul className="divide-y divide-line border-b border-line">
-                {[...primaryLinks, ...secondaryLinks].map((link) => (
+            <nav className="flex-1 overflow-y-auto px-6 py-6">
+              <ul className="divide-y divide-ivory/15 border-b border-ivory/15">
+                {drawerLinks.map((link) => (
                   <li key={link.name}>
                     <Link
                       href={link.href}
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center justify-between py-4 font-display text-2xl text-ink transition-colors hover:text-burgundy"
+                      className="flex items-center justify-between py-4 font-display text-2xl text-sand transition-colors hover:text-ivory"
                     >
                       {link.name}
-                      <span aria-hidden className="text-clay">
+                      <span aria-hidden className="text-sand/50">
                         →
                       </span>
                     </Link>
@@ -221,11 +219,9 @@ export default function Navbar() {
               </ul>
             </nav>
 
-            <div className="border-t border-line px-6 py-6">
-              <p className="text-[10px] uppercase tracking-[0.22em] text-clay">
-                Karachi, Pakistan
-              </p>
-              <p className="mt-2 text-sm text-clay">hello@samyra.com</p>
+            <div className="border-t border-ivory/15 px-6 py-6 text-xs text-sand/75">
+              <p className="uppercase tracking-[0.2em]">@samyraofficial._</p>
+              <p className="mt-1.5">Samyra.pk@gmail.com</p>
             </div>
           </div>
         </div>

@@ -1,9 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Heart } from "lucide-react";
 
 interface ProductCardProps {
   id: number | string;
@@ -19,97 +17,76 @@ const currency = new Intl.NumberFormat("en-PK", {
   maximumFractionDigits: 0,
 });
 
-const categoryLabel: Record<string, string> = {
-  clothes: "Clothing",
-  unstitched: "Unstitched",
-  accessories: "Accessories",
-};
-
 export default function ProductCard({
   id,
   name,
   price,
   image,
-  category,
   isSoldOut = false,
   isNew = false,
 }: ProductCardProps) {
-  const [wishlisted, setWishlisted] = useState(false);
-
   return (
-    <article className="group relative">
-      <div className="relative aspect-[4/3] overflow-hidden bg-blush">
-        <Link
-          href={`/product/${id}`}
-          className="absolute inset-0 z-10"
-          aria-label={`View ${name}`}
-        >
-          <Image
-            src={image}
-            alt={name}
-            fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className={`object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04] ${
-              isSoldOut ? "opacity-90" : ""
-            }`}
-          />
+    <article className="group flex flex-col">
+      <Link
+        href={`/product/${id}`}
+        aria-label={`View ${name}`}
+        className="relative aspect-[3/4] overflow-hidden bg-burgundy/10"
+      >
+        <Image
+          src={image}
+          alt={name}
+          fill
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
+            isSoldOut ? "opacity-80" : ""
+          }`}
+        />
 
-          {/* Badges */}
-          <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
+        {(isNew || isSoldOut) && (
+          <div className="absolute left-2.5 top-2.5 flex flex-col items-start gap-1">
             {isNew && (
-              <span className="bg-ivory/95 px-2 py-1 text-[9px] uppercase tracking-[0.18em] text-burgundy">
+              <span className="bg-ivory/95 px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] text-burgundy">
                 New
               </span>
             )}
             {isSoldOut && (
-              <span className="bg-ink/85 px-2 py-1 text-[9px] uppercase tracking-[0.18em] text-ivory">
+              <span className="bg-ink/85 px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] text-ivory">
                 Sold out
               </span>
             )}
           </div>
+        )}
+      </Link>
 
-          {/* Hover action */}
-          <div className="absolute inset-x-3 bottom-3 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            <span className="block bg-paper/95 py-3 text-center text-[10px] uppercase tracking-[0.22em] text-ink backdrop-blur-sm">
-              {isSoldOut ? "Notify me" : "View piece"}
-            </span>
-          </div>
+      <div className="mt-3">
+        <Link
+          href={`/product/${id}`}
+          className="block font-display text-lg leading-snug text-ink transition-colors hover:text-burgundy sm:text-xl"
+        >
+          {name}
         </Link>
 
-        <button
-          type="button"
-          onClick={() => setWishlisted((value) => !value)}
-          aria-label={wishlisted ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`}
-          aria-pressed={wishlisted}
-          className={`absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center bg-ivory/85 backdrop-blur-sm transition-colors duration-200 ${
-            wishlisted ? "text-burgundy" : "text-ink/60 hover:text-burgundy"
-          }`}
-        >
-          <Heart
-            size={16}
-            strokeWidth={1.5}
-            fill={wishlisted ? "currentColor" : "none"}
-          />
-        </button>
-      </div>
-
-      <div className="mt-4 flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          {category && (
-            <p className="text-[10px] uppercase tracking-[0.2em] text-clay">
-              {categoryLabel[category] ?? category}
-            </p>
-          )}
+        <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-clay">
+          <span className="text-ink/85">
+            Rs. {price > 0 ? currency.format(price) : "____"}
+          </span>
+          <span aria-hidden>·</span>
           <Link
             href={`/product/${id}`}
-            className="mt-1 block truncate font-display text-lg leading-tight text-ink transition-colors duration-200 hover:text-burgundy"
+            className="underline decoration-clay/40 underline-offset-2 transition-colors hover:text-burgundy hover:decoration-burgundy"
           >
-            {name}
+            {isSoldOut ? "View piece" : "Order on site"}
           </Link>
+          <span aria-hidden>·</span>
+          <a
+            href="https://instagram.com/samyraofficial._"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-clay/40 underline-offset-2 transition-colors hover:text-burgundy hover:decoration-burgundy"
+          >
+            Instagram
+          </a>
         </div>
-        <p className="mt-1 whitespace-nowrap text-[13px] text-ink">
-          Rs {currency.format(price)}
-        </p>
       </div>
     </article>
   );

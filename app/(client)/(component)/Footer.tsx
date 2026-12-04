@@ -1,7 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { LotusMark } from "./SamyraLogo";
 
 async function getCopyrightYear() {
   "use cache";
@@ -9,128 +8,77 @@ async function getCopyrightYear() {
   return new Date().getFullYear();
 }
 
-const columns = [
+const contactLinks = [
   {
-    title: "Shop",
-    links: [
-      { name: "New Arrivals", href: "/product?category=new-arrivals" },
-      { name: "Clothing", href: "/product?category=clothes" },
-      { name: "All Pieces", href: "/product" },
-    ],
+    label: "Samyra.pk@gmail.com",
+    href: "mailto:Samyra.pk@gmail.com",
+    external: false,
   },
   {
-    title: "Support",
-    links: [
-      { name: "Track Order", href: "/track" },
-      { name: "Shipping & Delivery", href: "/contact" },
-      { name: "Exchange Policy", href: "/contact" },
-      { name: "Contact Us", href: "/contact" },
-    ],
+    label: "Instagram · @samyraofficial._",
+    href: "https://instagram.com/samyraofficial._",
+    external: true,
   },
   {
-    title: "House",
-    links: [{ name: "Our Story", href: "/#story" }],
+    label: "Facebook · Samyra",
+    href: "https://facebook.com",
+    external: true,
   },
-];
-
-const socials = [
-  { name: "Instagram", href: "#" },
-  { name: "Facebook", href: "#" },
-  { name: "WhatsApp", href: "#" },
 ];
 
 export default async function Footer() {
   const year = await getCopyrightYear();
 
   return (
-    <footer className="border-t border-line bg-ivory">
-      <div className="mx-auto grid max-w-[1500px] gap-12 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:px-10 lg:py-16">
-        <div className="lg:col-span-5">
+    <footer id="contact" className="bg-burgundy text-sand">
+      <div className="mx-auto max-w-[1400px] px-5 py-16 text-center sm:px-8 lg:py-24">
+        <p className="text-[10px] uppercase tracking-[0.3em] text-sand/65">
+          Get in touch
+        </p>
+        <h2 className="mt-3 font-display text-4xl font-normal text-sand sm:text-5xl">
+          Contact <em className="italic">us</em>
+        </h2>
+
+        <ul className="mt-8 flex flex-col items-center gap-3.5">
+          {contactLinks.map((item) => (
+            <li key={item.label}>
+              <a
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+                className="font-display text-lg text-sand/90 underline decoration-sand/40 underline-offset-4 transition-colors hover:text-ivory hover:decoration-ivory sm:text-xl"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="border-t border-sand/15">
+        <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-4 px-5 py-7 sm:px-8">
           <Link
             href="/"
             aria-label="Samyra home"
-            className="inline-flex items-center gap-3"
+            className="flex flex-col items-center text-sand/90 transition-opacity hover:opacity-80"
           >
-            <Image
-              src="/logo-mark.png"
-              alt=""
-              width={608}
-              height={779}
-              className="h-11 w-auto"
-            />
-            <span className="font-display text-xl tracking-[0.32em] text-burgundy">
+            <LotusMark className="h-6 w-auto" />
+            <span className="mt-0.5 font-display text-xs tracking-[0.26em]">
               SAMYRA
             </span>
           </Link>
 
-          <p className="mt-3 text-[10px] uppercase tracking-[0.24em] text-clay">
-            Elegance in every detail
-          </p>
-
-          <p className="mt-6 max-w-xs text-sm leading-relaxed text-clay">
-            Premium clothing for the modern modest wardrobe. Designed in
-            Karachi, worn everywhere.
-          </p>
-
-          <div className="mt-6 flex items-center gap-5">
-            {socials.map((social) => (
-              <a
-                key={social.name}
-                href={social.href}
-                className="text-[10px] uppercase tracking-[0.18em] text-clay transition-colors hover:text-burgundy"
-              >
-                {social.name}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
-          {columns.map((column) => (
-            <div key={column.title}>
-              <h3 className="text-[10px] uppercase tracking-[0.22em] text-ink">
-                {column.title}
-              </h3>
-              <ul className="mt-5 space-y-3">
-                {column.links.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-clay transition-colors hover:text-burgundy"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="border-t border-line">
-        <div className="mx-auto flex max-w-[1500px] flex-col gap-6 px-5 py-6 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-10">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-clay">
-            <span className="flex items-center gap-2">
-              <MapPin size={13} strokeWidth={1.5} className="text-gold" />
-              Karachi, Pakistan
-            </span>
-            <span className="flex items-center gap-2">
-              <Phone size={13} strokeWidth={1.5} className="text-gold" />
-              +92 300 0000000
-            </span>
-            <span className="flex items-center gap-2">
-              <Mail size={13} strokeWidth={1.5} className="text-gold" />
-              hello@samyra.com
-            </span>
-          </div>
-
-          <div className="flex items-center gap-6 text-[10px] uppercase tracking-[0.18em] text-clay">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.2em] text-sand/60">
+            <Link href="/product" className="transition-colors hover:text-sand">
+              Collection
+            </Link>
+            <Link href="/track" className="transition-colors hover:text-sand">
+              Track Order
+            </Link>
+            <Link href="/contact" className="transition-colors hover:text-sand">
+              Enquire
+            </Link>
             <span>© {year} Samyra</span>
-            <a href="#" className="link-underline flex items-center gap-1">
-              Privacy
-              <ArrowUpRight size={12} strokeWidth={1.5} />
-            </a>
           </div>
         </div>
       </div>

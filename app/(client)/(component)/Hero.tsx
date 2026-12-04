@@ -1,126 +1,64 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { LotusMark } from "./SamyraLogo";
 
-const desktopSlides = [
-  "/images/desktopImages/desktop1.png",
-  "/images/desktopImages/desktop2.png",
-  "/images/desktopImages/desktop3.png",
+const highlights = [
+  "Ready-to-wear luxury basics",
+  "Custom orders available",
+  "Advance payment only",
+  "Delivering worldwide",
 ];
-
-const mobileSlides = [
-  "/images/mobileImages/mob1.png",
-  "/images/mobileImages/mob2.png",
-  "/images/mobileImages/mbo3.png",
-];
-
-const slideLinks = ["/product?category=new-arrivals", "/product?category=clothes", "/product"];
 
 export default function Hero() {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setIndex((current) => (current + 1) % desktopSlides.length);
-    }, 5000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const go = (next: number) => {
-    setIndex((next + desktopSlides.length) % desktopSlides.length);
-  };
-
   return (
-    <section className="bg-paper">
-      <div className="relative w-full overflow-hidden bg-blush">
-        {/* Full-screen responsive banner */}
-        <div className="relative h-[85vh] min-h-[420px] w-full sm:h-[90vh]">
-          {desktopSlides.map((src, slideIndex) => (
-            <div
-              key={src}
-              className={`absolute inset-0 transition-opacity duration-700 ease-out ${
-                slideIndex === index ? "opacity-100" : "opacity-0"
-              }`}
-              aria-hidden={slideIndex !== index}
+    <>
+      <section className="bg-burgundy text-sand">
+        <div className="mx-auto flex min-h-[76vh] max-w-[1400px] flex-col items-center justify-center px-5 py-20 text-center sm:px-8 lg:py-28">
+          <LotusMark className="h-16 w-auto text-sand sm:h-20 lg:h-24" />
+
+          <h1 className="mt-4 font-display text-5xl font-normal tracking-[0.22em] text-sand sm:text-6xl lg:text-7xl">
+            SAMYRA
+          </h1>
+
+          <p className="mt-3 text-[11px] uppercase tracking-[0.34em] text-sand/75 sm:text-xs">
+            Modern Eastern Wear
+          </p>
+
+          <div className="mt-10 flex w-full max-w-xs flex-col gap-3 sm:mt-12 sm:max-w-md sm:flex-row sm:justify-center">
+            <Link
+              href="/#shop"
+              className="inline-flex flex-1 items-center justify-center bg-sand px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.22em] text-burgundy transition-colors hover:bg-ivory"
             >
-              {/* Desktop image */}
-              <Image
-                src={src}
-                alt={`Samyra collection ${slideIndex + 1}`}
-                fill
-                priority={slideIndex === 0}
-                sizes="100vw"
-                className="hidden object-cover object-top md:block"
-              />
-              {/* Mobile image */}
-              <Image
-                src={mobileSlides[slideIndex]}
-                alt={`Samyra collection ${slideIndex + 1}`}
-                fill
-                priority={slideIndex === 0}
-                sizes="100vw"
-                className="object-cover object-top md:hidden"
-              />
-            </div>
-          ))}
-
-          {/* Overlay content */}
-          <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-5 pb-12 text-center text-ivory sm:pb-16 lg:pb-20">
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href={slideLinks[index]}
-                className="inline-flex items-center justify-center border border-ivory bg-ivory px-7 py-3 text-[11px] uppercase tracking-[0.22em] text-ink transition-colors duration-300 hover:bg-paper"
-              >
-                Shop now
-              </Link>
-              <Link
-                href="/product"
-                className="inline-flex items-center justify-center border border-ivory/70 bg-transparent px-7 py-3 text-[11px] uppercase tracking-[0.22em] text-ivory transition-colors duration-300 hover:bg-ivory/10"
-              >
-                View all
-              </Link>
-            </div>
-          </div>
-
-          {/* Prev / Next */}
-          <button
-            type="button"
-            onClick={() => go(index - 1)}
-            aria-label="Previous slide"
-            className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center border border-ivory/50 bg-ink/20 text-ivory backdrop-blur-sm transition hover:bg-ink/40 sm:left-5 sm:h-10 sm:w-10"
-          >
-            <ChevronLeft size={18} strokeWidth={1.5} />
-          </button>
-          <button
-            type="button"
-            onClick={() => go(index + 1)}
-            aria-label="Next slide"
-            className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center border border-ivory/50 bg-ink/20 text-ivory backdrop-blur-sm transition hover:bg-ink/40 sm:right-5 sm:h-10 sm:w-10"
-          >
-            <ChevronRight size={18} strokeWidth={1.5} />
-          </button>
-
-          {/* Dots */}
-          <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 sm:bottom-6">
-            {desktopSlides.map((_, slideIndex) => (
-              <button
-                key={slideIndex}
-                type="button"
-                onClick={() => setIndex(slideIndex)}
-                aria-label={`Go to slide ${slideIndex + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  slideIndex === index
-                    ? "w-6 bg-ivory"
-                    : "w-1.5 bg-ivory/50 hover:bg-ivory/80"
-                }`}
-              />
-            ))}
+              Shop the edit
+            </Link>
+            <Link
+              href="/#how-to-order"
+              className="inline-flex flex-1 items-center justify-center border border-sand/55 bg-transparent px-7 py-3.5 text-[11px] uppercase tracking-[0.22em] text-sand transition-colors hover:border-sand hover:bg-sand/10"
+            >
+              How to order
+            </Link>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Value proposition 2x2 / 4-col grid */}
+      <section className="border-b border-line bg-ivory">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-2 lg:grid-cols-4">
+          {highlights.map((item, idx) => (
+            <div
+              key={item}
+              className={`flex items-center justify-center px-4 py-6 text-center sm:py-7 ${
+                idx % 2 === 0 ? "border-r border-line" : "lg:border-r lg:border-line"
+              } ${idx < 2 ? "border-b border-line lg:border-b-0" : ""} ${
+                idx === 3 ? "lg:border-r-0" : ""
+              }`}
+            >
+              <p className="max-w-[18ch] text-[10px] uppercase leading-relaxed tracking-[0.2em] text-ink/85 sm:text-[11px]">
+                {item}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

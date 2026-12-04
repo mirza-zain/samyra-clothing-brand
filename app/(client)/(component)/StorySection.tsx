@@ -31,6 +31,7 @@ export default function StorySection() {
             src="/images/story-banner.jpg"
             alt="The Story Behind Samyra"
             fill
+            unoptimized
             sizes="(max-width: 1024px) 100vw, 40vw"
             className="object-cover object-center"
           />

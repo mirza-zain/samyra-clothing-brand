@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { Search } from "lucide-react";
 import ProductCard from "./ProductCard";
 import { getProducts } from "@/app/lib/products";
@@ -18,6 +19,7 @@ export default async function ShopContent({
 }: {
   searchParams: Promise<{ [key: string]: Param }>;
 }) {
+  await connection();
   const params = await searchParams;
   const category = first(params.category) ?? "all";
   const query = (first(params.q) ?? "").trim();

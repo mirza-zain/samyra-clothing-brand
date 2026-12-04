@@ -38,7 +38,9 @@ export default function Home() {
         <FeaturedProducts />
       </Suspense>
       <StorySection />
-      <HowToOrderSection />
+      <Suspense fallback={null}>
+        <HowToOrderSection />
+      </Suspense>
       <PoliciesSection />
     </>
   );

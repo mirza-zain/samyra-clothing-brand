@@ -216,13 +216,6 @@ export default async function OrderPage({
           </div>
 
           <Link
-            href={`/order/${order.trackingId}/invoice`}
-            className="mt-4 inline-flex text-[10px] uppercase tracking-[0.18em] text-ink underline decoration-line underline-offset-4 hover:text-burgundy"
-          >
-            Print invoice / packing slip
-          </Link>
-
-          <Link
             href={`/track?order=${order.trackingId}`}
             className="mt-3 inline-flex text-[10px] uppercase tracking-[0.18em] text-ink underline decoration-line underline-offset-4 hover:text-burgundy"
           >

@@ -1,0 +1,1 @@
+ALTER TABLE "store_settings" ADD COLUMN "size_chart_image" text;

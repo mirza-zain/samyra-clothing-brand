@@ -107,3 +107,75 @@ export async function PATCH(
 
   return Response.json({ order: updated });
 }
+
+export async function DELETE(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const admin = await getAdminUser(request);
+  if (!admin) return Response.json({ error: "Forbidden" }, { status: 403 });
+
+  const { id } = await params;
+  const orderId = Number(id);
+  if (!Number.isInteger(orderId)) {
+    return Response.json({ error: "Invalid order." }, { status: 400 });
+  }
+
+  const deleted = await db.transaction(async (tx) => {
+    const [existing] = await tx
+      .select()
+      .from(orders)
+      .where(eq(orders.id, orderId))
+      .limit(1);
+
+    if (!existing) return null;
+
+    // Restore stock if the order was not already cancelled
+    if (existing.status !== "cancelled") {
+      const items = await tx
+        .select({
+          productId: orderItems.productId,
+          quantity: orderItems.quantity,
+          size: orderItems.size,
+          color: orderItems.color,
+        })
+        .from(orderItems)
+        .where(eq(orderItems.orderId, orderId));
+
+      for (const item of items) {
+        const [product] = await tx
+          .select()
+          .from(products)
+          .where(eq(products.id, item.productId))
+          .limit(1)
+          .for("update");
+
+        if (!product) continue;
+
+        const variants = (product.variants ?? []).map((variant) => {
+          const matches =
+            variant.size === (item.size ?? variant.size) &&
+            (item.color ? variant.color === item.color : true);
+          return matches
+            ? {
+                ...variant,
+                stock: Math.max(0, variant.stock + item.quantity),
+              }
+            : variant;
+        });
+
+        await tx
+          .update(products)
+          .set({ variants, updatedAt: new Date() })
+          .where(eq(products.id, item.productId));
+      }
+    }
+
+    await tx.delete(orders).where(eq(orders.id, orderId));
+    return existing;
+  });
+
+  if (!deleted) return Response.json({ error: "Not found" }, { status: 404 });
+
+  return Response.json({ deleted: true });
+}

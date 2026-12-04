@@ -4,6 +4,15 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
+import {
+  ExternalLink,
+  LayoutDashboard,
+  Package,
+  ShoppingBag,
+  SlidersHorizontal,
+  Tag,
+  Users,
+} from "lucide-react";
 import { auth } from "@/app/lib/auth";
 import SignOutButton from "./(component)/SignOutButton";
 
@@ -14,11 +23,20 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+const navItems = [
+  { href: "/admin", label: "Overview", icon: LayoutDashboard },
+  { href: "/admin/products", label: "Products", icon: ShoppingBag },
+  { href: "/admin/orders", label: "Orders", icon: Package },
+  { href: "/admin/settings", label: "Size Chart & Delivery", icon: SlidersHorizontal },
+  { href: "/admin/promo-codes", label: "Promo Codes", icon: Tag },
+  { href: "/admin/subscribers", label: "Custom Orders & Messages", icon: Users },
+];
+
 function AdminShellSkeleton() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-paper">
       <p className="text-[10px] uppercase tracking-[0.24em] text-clay">
-        Checking session…
+        Loading admin…
       </p>
     </div>
   );
@@ -50,7 +68,7 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-paper md:flex-row print:block print:bg-white">
-      <aside className="w-full shrink-0 border-b border-line bg-ivory px-5 py-5 md:flex md:min-h-screen md:w-60 md:flex-col md:border-b-0 md:border-r md:px-6 md:py-8 print:hidden">
+      <aside className="w-full shrink-0 border-b border-line bg-ivory px-5 py-5 md:flex md:min-h-screen md:w-64 md:flex-col md:border-b-0 md:border-r md:px-6 md:py-8 print:hidden">
         <div className="border-b border-line pb-5">
           <Link
             href="/admin"
@@ -58,48 +76,29 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
           >
             SAMYRA
           </Link>
-          <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-clay">Admin</p>
+          <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-clay">
+            Store Manager
+          </p>
         </div>
 
-        <nav className="mt-6 flex gap-5 overflow-x-auto text-[11px] uppercase tracking-[0.16em] md:flex-col md:gap-3">
-          <Link href="/admin" className="text-ink transition-colors hover:text-burgundy">
-            Dashboard
-          </Link>
-          <Link
-            href="/admin/products"
-            className="text-clay transition-colors hover:text-burgundy"
-          >
-            Products
-          </Link>
-          <Link
-            href="/admin/orders"
-            className="text-clay transition-colors hover:text-burgundy"
-          >
-            Orders
-          </Link>
-          <Link
-            href="/admin/subscribers"
-            className="whitespace-nowrap text-clay transition-colors hover:text-burgundy"
-          >
-            Subscribers
-          </Link>
-          <Link
-            href="/admin/promo-codes"
-            className="whitespace-nowrap text-clay transition-colors hover:text-burgundy"
-          >
-            Promo codes
-          </Link>
-          <Link
-            href="/admin/settings"
-            className="whitespace-nowrap text-clay transition-colors hover:text-burgundy"
-          >
-            Settings
-          </Link>
+        <nav className="mt-6 flex gap-4 overflow-x-auto text-xs md:flex-col md:gap-1.5">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="flex shrink-0 items-center gap-3 rounded-sm px-2.5 py-2 text-ink/80 transition-colors hover:bg-paper hover:text-burgundy"
+            >
+              <item.icon size={16} strokeWidth={1.5} className="text-clay" />
+              <span className="whitespace-nowrap">{item.label}</span>
+            </Link>
+          ))}
+
           <Link
             href="/product"
-            className="whitespace-nowrap text-clay transition-colors hover:text-burgundy"
+            className="flex shrink-0 items-center gap-3 rounded-sm px-2.5 py-2 text-clay transition-colors hover:bg-paper hover:text-burgundy md:mt-2 md:border-t md:border-line md:pt-4"
           >
-            View store
+            <ExternalLink size={16} strokeWidth={1.5} />
+            <span className="whitespace-nowrap">View Store</span>
           </Link>
         </nav>
 

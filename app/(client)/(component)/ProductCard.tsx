@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ShoppingBag } from "lucide-react";
 
 interface ProductCardProps {
   id: number | string;
@@ -26,7 +27,7 @@ export default function ProductCard({
   isNew = false,
 }: ProductCardProps) {
   return (
-    <article className="group flex flex-col">
+    <article className="group flex h-full flex-col">
       <Link
         href={`/product/${id}`}
         aria-label={`View ${name}`}
@@ -58,7 +59,7 @@ export default function ProductCard({
         )}
       </Link>
 
-      <div className="mt-3">
+      <div className="mt-3 flex flex-1 flex-col">
         <Link
           href={`/product/${id}`}
           className="block font-display text-lg leading-snug text-ink transition-colors hover:text-burgundy sm:text-xl"
@@ -66,26 +67,24 @@ export default function ProductCard({
           {name}
         </Link>
 
-        <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-clay">
-          <span className="text-ink/85">
-            Rs. {price > 0 ? currency.format(price) : "____"}
-          </span>
-          <span aria-hidden>·</span>
+        <p className="mt-1 text-sm text-ink/85">
+          Rs. {price > 0 ? currency.format(price) : "____"}
+        </p>
+
+        <div className="mt-auto pt-3.5">
           <Link
             href={`/product/${id}`}
-            className="underline decoration-clay/40 underline-offset-2 transition-colors hover:text-burgundy hover:decoration-burgundy"
+            className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 px-3 py-3 text-[10px] font-medium uppercase tracking-[0.15em] transition-colors sm:px-5 sm:py-3.5 sm:text-xs sm:tracking-[0.18em] ${
+              isSoldOut
+                ? "border border-line bg-paper text-clay hover:border-burgundy hover:text-burgundy"
+                : "bg-burgundy text-ivory hover:bg-burgundy-deep"
+            }`}
           >
-            {isSoldOut ? "View piece" : "Order on site"}
+            {!isSoldOut && <ShoppingBag size={14} strokeWidth={1.5} className="shrink-0" />}
+            <span className="truncate">
+              {isSoldOut ? "View piece" : "View & add to bag"}
+            </span>
           </Link>
-          <span aria-hidden>·</span>
-          <a
-            href="https://instagram.com/samyraofficial._"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline decoration-clay/40 underline-offset-2 transition-colors hover:text-burgundy hover:decoration-burgundy"
-          >
-            Instagram
-          </a>
         </div>
       </div>
     </article>

@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { getDeliveryCities, getDeliverySettings } from "@/app/lib/settings";
+import {
+  getDeliveryCities,
+  getDeliverySettings,
+  getSizeChartImage,
+  getStoreContactAndBank,
+} from "@/app/lib/settings";
+import BankAndSocialForm from "../(component)/BankAndSocialForm";
 import DeliveryCitiesManager from "../(component)/DeliveryCitiesManager";
 import DeliverySettingsForm from "../(component)/DeliverySettingsForm";
+import SizeChartForm from "../(component)/SizeChartForm";
 
 export const instant = false;
 
@@ -13,9 +20,11 @@ export const metadata: Metadata = {
 
 export default async function AdminSettingsPage() {
   await connection();
-  const [delivery, cities] = await Promise.all([
+  const [delivery, cities, sizeChartImage, contactAndBank] = await Promise.all([
     getDeliverySettings(),
     getDeliveryCities(),
+    getSizeChartImage(),
+    getStoreContactAndBank(),
   ]);
 
   return (
@@ -24,16 +33,17 @@ export default async function AdminSettingsPage() {
         <p className="text-[10px] uppercase tracking-[0.28em] text-clay">
           Store settings
         </p>
-        <h1 className="mt-3 font-sans font-semibold text-4xl leading-none tracking-tight text-ink lg:text-5xl">
-          Delivery
+        <h1 className="mt-3 font-sans text-4xl font-semibold leading-none tracking-tight text-ink lg:text-5xl">
+          Store Settings
         </h1>
         <p className="mt-3 max-w-lg text-sm leading-relaxed text-clay">
-          Set delivery charges for Pakistan by city, a default rate for other
-          Pakistani locations, and a separate international rate. You can also
-          offer free delivery in Pakistan above a chosen order value.
+          Upload your size chart, update bank &amp; social details, and manage
+          delivery charges.
         </p>
       </header>
 
+      <BankAndSocialForm initial={contactAndBank} />
+      <SizeChartForm initial={sizeChartImage} />
       <DeliverySettingsForm initial={delivery} />
       <DeliveryCitiesManager cities={cities} />
     </main>

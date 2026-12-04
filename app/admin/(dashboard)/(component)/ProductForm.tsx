@@ -95,9 +95,15 @@ export default function ProductForm({ product }: { product?: StoreProduct }) {
   );
 
   const [customSize, setCustomSize] = useState("");
+  const [bulkStock, setBulkStock] = useState("10");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
+
+  const applyBulkStock = () => {
+    const qty = Math.max(0, Math.floor(Number(bulkStock) || 0));
+    setVariants((current) => current.map((variant) => ({ ...variant, stock: qty })));
+  };
 
   const applySizes = (nextSizes: string[]) => {
     setSizes(nextSizes);
@@ -379,26 +385,34 @@ export default function ProductForm({ product }: { product?: StoreProduct }) {
                 </label>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className="block">
-                  <span className={labelClass}>Fabric</span>
-                  <input
-                    value={fabric}
-                    onChange={(event) => setFabric(event.target.value)}
-                    className={`mt-1.5 ${inputClass}`}
-                    placeholder="Pure lawn"
-                  />
-                </label>
-                <label className="block">
-                  <span className={labelClass}>Care</span>
-                  <input
-                    value={care}
-                    onChange={(event) => setCare(event.target.value)}
-                    className={`mt-1.5 ${inputClass}`}
-                    placeholder="Dry clean recommended"
-                  />
-                </label>
-              </div>
+              <details
+                className="border-t border-line pt-4"
+                open={Boolean(fabric || care)}
+              >
+                <summary className="cursor-pointer text-xs font-medium text-burgundy">
+                  + Optional: Fabric &amp; care instructions
+                </summary>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  <label className="block">
+                    <span className={labelClass}>Fabric</span>
+                    <input
+                      value={fabric}
+                      onChange={(event) => setFabric(event.target.value)}
+                      className={`mt-1.5 ${inputClass}`}
+                      placeholder="Pure lawn"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className={labelClass}>Care</span>
+                    <input
+                      value={care}
+                      onChange={(event) => setCare(event.target.value)}
+                      className={`mt-1.5 ${inputClass}`}
+                      placeholder="Dry clean recommended"
+                    />
+                  </label>
+                </div>
+              </details>
 
               <div className="flex flex-wrap gap-6 border-t border-line pt-4">
                 <label className="flex items-center gap-2 text-xs text-ink">
@@ -433,21 +447,24 @@ export default function ProductForm({ product }: { product?: StoreProduct }) {
             </div>
           </section>
 
-          <section className="border border-line bg-ivory p-5">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <h2 className="font-sans font-medium text-xl text-ink">Colours</h2>
-                <p className="mt-1 text-xs text-clay">
-                  Optional. Leave empty for a single-colour piece.
-                </p>
-              </div>
+          <details
+            className="border border-line bg-ivory p-5"
+            open={colors.length > 0}
+          >
+            <summary className="cursor-pointer font-sans text-base font-medium text-ink">
+              Optional: Multiple colours ({colors.length})
+            </summary>
+            <div className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-4">
+              <p className="text-xs text-clay">
+                Only add colours if this piece comes in more than one shade.
+              </p>
               <button
                 type="button"
                 onClick={addColor}
-                className="inline-flex items-center gap-1.5 border border-line px-3 py-2 text-[10px] uppercase tracking-[0.14em] text-ink transition-colors hover:border-burgundy hover:text-burgundy"
+                className="inline-flex shrink-0 items-center gap-1.5 border border-line px-3 py-2 text-[10px] uppercase tracking-[0.14em] text-ink transition-colors hover:border-burgundy hover:text-burgundy"
               >
                 <Plus size={12} strokeWidth={1.5} />
-                Colour
+                Add colour
               </button>
             </div>
 
@@ -514,7 +531,7 @@ export default function ProductForm({ product }: { product?: StoreProduct }) {
                 ))}
               </div>
             )}
-          </section>
+          </details>
         </div>
 
         <div className="space-y-6 lg:col-span-5">
@@ -586,9 +603,30 @@ export default function ProductForm({ product }: { product?: StoreProduct }) {
               </span>
             </div>
             <p className="mt-1 text-xs text-clay">
-              Set stock per size and colour. Optional price overrides the base
-              price.
+              Set how many pieces you have in each size.
             </p>
+
+            {variants.length > 0 && (
+              <div className="mt-4 flex items-center gap-2 border border-line bg-paper p-2.5">
+                <span className="text-[11px] text-clay">Quick fill all:</span>
+                <input
+                  type="number"
+                  min={0}
+                  step={1}
+                  value={bulkStock}
+                  onChange={(event) => setBulkStock(event.target.value)}
+                  className="w-16 border border-line bg-ivory px-2 py-1 text-xs text-ink focus:border-burgundy focus:outline-none"
+                  aria-label="Stock quantity for all sizes"
+                />
+                <button
+                  type="button"
+                  onClick={applyBulkStock}
+                  className="border border-burgundy/40 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-burgundy transition-colors hover:bg-burgundy hover:text-ivory"
+                >
+                  Apply to all
+                </button>
+              </div>
+            )}
 
             {sizes.length === 0 ? (
               <p className="mt-4 border border-dashed border-line px-4 py-5 text-xs text-clay">

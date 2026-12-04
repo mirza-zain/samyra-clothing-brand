@@ -3,24 +3,39 @@
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 
-const policies = [
+type PolicyItem = {
+  id: string;
+  title: string;
+  bullets?: string[];
+  paragraph?: string;
+};
+
+const policies: PolicyItem[] = [
   {
     id: "shipping",
     title: "Shipping & delivery",
-    content:
-      "We ship across Pakistan within 2–4 working days and deliver worldwide with tracking. Orders are dispatched once your advance payment is verified.",
+    bullets: [
+      "Orders are confirmed once advance payment is received and verified.",
+      "Ready-to-wear pieces are dispatched within 2-4 working days. Custom orders take 10-14 working days.",
+      "Delivery in Pakistan takes 3-5 working days. International delivery takes 7-14 working days, and customs duties are paid by the customer.",
+      "Tracking details are sent once your order ships.",
+    ],
   },
   {
     id: "exchange",
     title: "Exchange policy",
-    content:
-      "Any product bought from Samyra's online store can be exchanged from the Online Store ONLY, provided it is unused and still has the label and tag in their original state. We do not offer exchanges unless we deliver the incorrect order or the product is faulty. Applicable to local orders.",
+    bullets: [
+      "If you contact us within 24 hours of delivery, we will review your exchange request to determine whether it is acceptable. No exchange requests will be accepted after 24 hours.",
+      "Items must be unworn, unwashed and have their original tags.",
+      "Custom and made-to-order pieces cannot be exchanged unless faulty.",
+      "Email Samyra.pk@gmail.com or DM @samyraofficial._ with your order number and photos.",
+    ],
   },
   {
     id: "privacy",
     title: "Privacy",
-    content:
-      "Your contact and delivery details are used solely to process, confirm, and deliver your Samyra order. We never share or sell your personal information.",
+    paragraph:
+      "We collect your name, contact details, delivery address and order details only to process and deliver your order. We share them only with courier and payment services needed to complete it, and we never sell your information. Questions: Samyra.pk@gmail.com",
   },
 ];
 
@@ -37,7 +52,10 @@ export default function PoliciesSection() {
       className="border-t border-line bg-paper py-16 lg:py-24"
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
-        <h2 className="font-display text-4xl font-normal leading-none text-ink sm:text-5xl">
+        <p className="text-[10px] uppercase tracking-[0.28em] text-burgundy/80">
+          Good to know
+        </p>
+        <h2 className="mt-2.5 font-display text-4xl font-normal leading-none text-ink sm:text-5xl">
           Our <em className="italic">policies</em>
         </h2>
 
@@ -64,9 +82,23 @@ export default function PoliciesSection() {
                   </span>
                 </button>
                 {isOpen && (
-                  <p className="max-w-2xl pb-6 text-sm leading-relaxed text-clay">
-                    {policy.content}
-                  </p>
+                  <div className="max-w-2xl pb-6 text-sm leading-relaxed text-clay">
+                    {policy.bullets ? (
+                      <ul className="space-y-2.5">
+                        {policy.bullets.map((point) => (
+                          <li key={point} className="flex items-start gap-3">
+                            <span
+                              aria-hidden
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-burgundy/60"
+                            />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p>{policy.paragraph}</p>
+                    )}
+                  </div>
                 )}
               </div>
             );

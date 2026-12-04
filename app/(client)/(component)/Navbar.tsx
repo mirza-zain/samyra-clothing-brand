@@ -74,13 +74,13 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Navigation links */}
-          <nav className="flex items-center gap-3.5 sm:gap-7 lg:gap-9">
+          {/* Desktop navigation links */}
+          <nav className="hidden items-center gap-7 md:flex lg:gap-9">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className="text-[10px] uppercase tracking-[0.16em] text-sand/85 transition-colors hover:text-ivory sm:text-[11px] sm:tracking-[0.2em]"
+                className="text-[11px] uppercase tracking-[0.2em] text-sand/85 transition-colors hover:text-ivory"
               >
                 {link.name}
               </Link>
@@ -93,7 +93,7 @@ export default function Navbar() {
               type="button"
               aria-label="Search pieces"
               onClick={() => setSearchOpen(true)}
-              className="hidden h-9 w-9 items-center justify-center text-sand/80 transition-colors hover:text-ivory sm:flex"
+              className="flex h-9 w-9 items-center justify-center text-sand/80 transition-colors hover:text-ivory"
             >
               <Search size={17} strokeWidth={1.5} />
             </button>
@@ -116,7 +116,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
-              className="flex h-9 w-9 items-center justify-center text-sand/85 transition-colors hover:text-ivory lg:hidden"
+              className="flex h-9 w-9 items-center justify-center text-sand/85 transition-colors hover:text-ivory md:hidden"
             >
               <Menu size={19} strokeWidth={1.5} />
             </button>
@@ -175,7 +175,7 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       {menuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-50 md:hidden">
           <button
             type="button"
             aria-label="Close menu"

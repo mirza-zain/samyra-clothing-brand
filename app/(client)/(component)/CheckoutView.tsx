@@ -6,7 +6,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, Copy, Loader2, Upload } from "lucide-react";
 import { useCart } from "../context/CartContext";
-import { bankDetails } from "@/app/lib/bank";
+import {
+  DEFAULT_CONTACT_AND_BANK,
+  type StoreContactAndBank,
+} from "@/app/lib/bank";
 import { formatPrice } from "@/app/lib/format";
 import {
   quoteDelivery,
@@ -59,9 +62,11 @@ function validatePhone(code: string, number: string) {
 export default function CheckoutView({
   delivery,
   cities,
+  bank = DEFAULT_CONTACT_AND_BANK,
 }: {
   delivery: DeliverySettings;
   cities: DeliveryCity[];
+  bank?: StoreContactAndBank;
 }) {
   const router = useRouter();
   const { items, subtotal, clearCart, hydrated } = useCart();
@@ -207,7 +212,7 @@ export default function CheckoutView({
 
   const copyIban = async () => {
     try {
-      await navigator.clipboard.writeText(bankDetails.iban.replace(/\s/g, ""));
+      await navigator.clipboard.writeText(bank.bankIban.replace(/\s/g, ""));
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -353,12 +358,12 @@ export default function CheckoutView({
             </p>
           </div>
           <a
-            href="https://instagram.com/samyraofficial._"
+            href={bank.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="self-start border border-line bg-paper px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] text-ink transition-colors hover:border-burgundy hover:text-burgundy sm:self-auto"
           >
-            Or order via Instagram @samyraofficial._
+            Or order via Instagram {bank.instagramHandle}
           </a>
         </div>
       </header>
@@ -695,20 +700,20 @@ export default function CheckoutView({
                   <dl className="space-y-3 text-sm">
                     <div className="flex justify-between gap-4">
                       <dt className="text-clay">Bank</dt>
-                      <dd className="text-right text-ink">{bankDetails.bankName}</dd>
+                      <dd className="text-right text-ink">{bank.bankName}</dd>
                     </div>
                     <div className="flex justify-between gap-4">
                       <dt className="text-clay">Account title</dt>
-                      <dd className="text-right text-ink">{bankDetails.accountTitle}</dd>
+                      <dd className="text-right text-ink">{bank.bankAccountTitle}</dd>
                     </div>
                     <div className="flex justify-between gap-4">
                       <dt className="text-clay">Account number</dt>
-                      <dd className="text-right text-ink">{bankDetails.accountNumber}</dd>
+                      <dd className="text-right text-ink">{bank.bankAccountNumber}</dd>
                     </div>
                     <div className="flex items-center justify-between gap-4">
                       <dt className="text-clay">IBAN</dt>
                       <dd className="flex items-center gap-2 text-right text-ink">
-                        <span className="tabular-nums">{bankDetails.iban}</span>
+                        <span className="tabular-nums">{bank.bankIban}</span>
                         <button
                           type="button"
                           onClick={copyIban}
@@ -724,7 +729,7 @@ export default function CheckoutView({
                       <dd className="text-right font-medium text-ink">{formatPrice(total)}</dd>
                     </div>
                   </dl>
-                  <p className="mt-4 text-xs leading-relaxed text-clay">{bankDetails.note}</p>
+                  <p className="mt-4 text-xs leading-relaxed text-clay">{bank.bankNote}</p>
                 </div>
 
                 <div className="mt-5">

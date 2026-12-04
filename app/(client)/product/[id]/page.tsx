@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import ProductDetailClient from "../../(component)/ProductDetailClient";
 import ProductCard from "../../(component)/ProductCard";
 import { getProductById, getRelatedProducts } from "@/app/lib/products";
+import { getSizeChartImage, getStoreContactAndBank } from "@/app/lib/settings";
 
 export const instant = false;
 
@@ -56,7 +57,11 @@ export default async function ProductDetail({
     notFound();
   }
 
-  const related = await getRelatedProducts(product.category, product.id, 4);
+  const [related, sizeChartImage, contactAndBank] = await Promise.all([
+    getRelatedProducts(product.category, product.id, 4),
+    getSizeChartImage(),
+    getStoreContactAndBank(),
+  ]);
 
   return (
     <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-10">
@@ -81,11 +86,16 @@ export default async function ProductDetail({
       </nav>
 
       <section className="border-t border-line pt-10 lg:pt-14">
-        <ProductDetailClient product={product} />
+        <ProductDetailClient
+          product={product}
+          sizeChartImage={sizeChartImage}
+          instagramHandle={contactAndBank.instagramHandle}
+          instagramUrl={contactAndBank.instagramUrl}
+        />
       </section>
 
       {related.length > 0 && (
-        <section className="mt-20 border-t border-line pt-12 lg:mt-28 lg:pt-16">
+        <section className="mt-20 border-t border-line pb-16 pt-12 lg:mt-28 lg:pb-24 lg:pt-16">
           <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-[10px] uppercase tracking-[0.28em] text-clay">Continue</p>

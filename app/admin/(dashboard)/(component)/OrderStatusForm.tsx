@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, Save } from "lucide-react";
+import { Loader2, Save, Trash2 } from "lucide-react";
 import {
   ORDER_STATUSES,
   ORDER_STATUS_LABELS,
@@ -12,10 +12,12 @@ import {
 
 export default function OrderStatusForm({
   orderId,
+  trackingId,
   status: initialStatus,
   paymentStatus: initialPaymentStatus,
 }: {
   orderId: number;
+  trackingId: string;
   status: string;
   paymentStatus: string;
 }) {
@@ -25,6 +27,7 @@ export default function OrderStatusForm({
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   const dirty =
     status !== initialStatus || paymentStatus !== initialPaymentStatus;
@@ -54,6 +57,39 @@ export default function OrderStatusForm({
       setError("Could not update this order.");
     } finally {
       setSaving(false);
+    }
+  };
+
+  const remove = async () => {
+    if (
+      !window.confirm(
+        `Delete order ${trackingId}? This cannot be undone.`,
+      )
+    ) {
+      return;
+    }
+
+    setDeleting(true);
+    setMessage("");
+    setError("");
+
+    try {
+      const response = await fetch(`/api/admin/orders/${orderId}`, {
+        method: "DELETE",
+      });
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        setError(data?.error ?? "Could not delete this order.");
+        return;
+      }
+
+      router.push("/admin/orders");
+      router.refresh();
+    } catch {
+      setError("Could not delete this order.");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -100,14 +136,26 @@ export default function OrderStatusForm({
       {message && <p className="mt-3 text-xs text-burgundy">{message}</p>}
       {error && <p className="mt-3 text-xs text-burgundy">{error}</p>}
 
-      <button
-        type="submit"
-        disabled={saving || !dirty}
-        className="mt-4 inline-flex items-center gap-2 bg-burgundy px-5 py-2.5 text-[10px] uppercase tracking-[0.18em] text-ivory transition-colors hover:bg-burgundy-deep disabled:opacity-50"
-      >
-        {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} strokeWidth={1.5} />}
-        {saving ? "Saving…" : "Update order"}
-      </button>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="submit"
+          disabled={saving || deleting || !dirty}
+          className="inline-flex items-center gap-2 bg-burgundy px-5 py-2.5 text-[10px] uppercase tracking-[0.18em] text-ivory transition-colors hover:bg-burgundy-deep disabled:opacity-50"
+        >
+          {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} strokeWidth={1.5} />}
+          {saving ? "Saving…" : "Update order"}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => void remove()}
+          disabled={saving || deleting}
+          className="inline-flex items-center gap-2 border border-line px-4 py-2.5 text-[10px] uppercase tracking-[0.16em] text-clay transition-colors hover:border-burgundy hover:text-burgundy disabled:opacity-50"
+        >
+          {deleting ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} strokeWidth={1.5} />}
+          {deleting ? "Deleting…" : "Delete order"}
+        </button>
+      </div>
     </form>
   );
 }

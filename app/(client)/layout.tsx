@@ -16,7 +16,9 @@ export default function ClientLayout({
           <Navbar />
         </Suspense>
         <main className="flex-1">{children}</main>
-        <Footer />
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
         <CartDrawer />
       </div>
     </CartProvider>

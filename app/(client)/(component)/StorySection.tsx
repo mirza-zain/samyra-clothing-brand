@@ -26,10 +26,10 @@ export default function StorySection() {
           </div>
         </div>
 
-        <div className="relative aspect-[4/3] overflow-hidden bg-paper lg:col-span-5">
+        <div className="relative aspect-video overflow-hidden rounded-xl border border-line bg-paper lg:col-span-5">
           <Image
-            src="/images/story.png"
-            alt="Samyra — Modern Eastern Wear"
+            src="/images/story-banner.jpg"
+            alt="The Story Behind Samyra"
             fill
             sizes="(max-width: 1024px) 100vw, 40vw"
             className="object-cover object-center"

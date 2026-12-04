@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
+import { connection } from "next/server";
 import { LotusMark } from "./SamyraLogo";
+import { getStoreContactAndBank } from "@/app/lib/settings";
 
 async function getCopyrightYear() {
   "use cache";
@@ -8,26 +10,30 @@ async function getCopyrightYear() {
   return new Date().getFullYear();
 }
 
-const contactLinks = [
-  {
-    label: "Samyra.pk@gmail.com",
-    href: "mailto:Samyra.pk@gmail.com",
-    external: false,
-  },
-  {
-    label: "Instagram · @samyraofficial._",
-    href: "https://instagram.com/samyraofficial._",
-    external: true,
-  },
-  {
-    label: "Facebook · Samyra",
-    href: "https://facebook.com",
-    external: true,
-  },
-];
-
 export default async function Footer() {
-  const year = await getCopyrightYear();
+  await connection();
+  const [year, info] = await Promise.all([
+    getCopyrightYear(),
+    getStoreContactAndBank(),
+  ]);
+
+  const contactLinks = [
+    {
+      label: info.contactEmail,
+      href: `mailto:${info.contactEmail}`,
+      external: false,
+    },
+    {
+      label: `Instagram · ${info.instagramHandle}`,
+      href: info.instagramUrl,
+      external: true,
+    },
+    {
+      label: `Facebook · ${info.facebookLabel}`,
+      href: info.facebookUrl,
+      external: true,
+    },
+  ];
 
   return (
     <footer id="contact" className="bg-burgundy text-sand">

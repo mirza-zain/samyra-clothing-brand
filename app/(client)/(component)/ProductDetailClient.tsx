@@ -9,9 +9,11 @@ import {
   Minus,
   Plus,
   RotateCcw,
+  Ruler,
   ShieldCheck,
   ShoppingBag,
   Truck,
+  X,
 } from "lucide-react";
 import type { StoreProduct, StoreVariant } from "@/app/lib/products";
 import { useCart } from "../context/CartContext";
@@ -39,8 +41,14 @@ function matchVariant(
 
 export default function ProductDetailClient({
   product,
+  sizeChartImage = null,
+  instagramHandle = "@samyraofficial._",
+  instagramUrl = "https://instagram.com/samyraofficial._",
 }: {
   product: StoreProduct;
+  sizeChartImage?: string | null;
+  instagramHandle?: string;
+  instagramUrl?: string;
 }) {
   const { addItem } = useCart();
 
@@ -54,6 +62,7 @@ export default function ProductDetailClient({
   const [added, setAdded] = useState(false);
   const [sizeError, setSizeError] = useState(false);
   const [activeImage, setActiveImage] = useState(0);
+  const [sizeChartOpen, setSizeChartOpen] = useState(false);
 
   const selectedColor = colors.find((option) => option.name === color);
 
@@ -236,9 +245,16 @@ export default function ProductDetailClient({
           <div className="mt-8">
             <div className="flex items-baseline justify-between">
               <p className="text-[10px] uppercase tracking-[0.2em] text-clay">Size</p>
-              <span className="link-underline text-[10px] uppercase tracking-[0.18em] text-clay">
-                Size guide
-              </span>
+              {sizeChartImage && (
+                <button
+                  type="button"
+                  onClick={() => setSizeChartOpen(true)}
+                  className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-burgundy underline underline-offset-4 transition-opacity hover:opacity-75"
+                >
+                  <Ruler size={12} strokeWidth={1.5} />
+                  Size guide
+                </button>
+              )}
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               {sizes.map((option) => {
@@ -338,12 +354,12 @@ export default function ProductDetailClient({
           </button>
 
           <a
-            href="https://instagram.com/samyraofficial._"
+            href={instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex w-full items-center justify-center gap-3 border border-burgundy/40 px-8 py-4 text-[11px] uppercase tracking-[0.22em] text-burgundy transition-colors hover:border-burgundy hover:bg-burgundy/5"
           >
-            Order on Instagram (@samyraofficial._)
+            Order on Instagram ({instagramHandle})
           </a>
 
           <Link
@@ -415,6 +431,43 @@ export default function ProductDetailClient({
           ← Back to collection
         </Link>
       </div>
+
+      {sizeChartOpen && sizeChartImage && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Size chart"
+        >
+          <button
+            type="button"
+            aria-label="Close size chart"
+            onClick={() => setSizeChartOpen(false)}
+            className="absolute inset-0 bg-ink/55 backdrop-blur-sm"
+          />
+          <div className="relative z-10 w-full max-w-2xl border border-line bg-ivory p-4 sm:p-6">
+            <div className="flex items-center justify-between border-b border-line pb-3">
+              <p className="font-display text-2xl text-ink">Size guide</p>
+              <button
+                type="button"
+                onClick={() => setSizeChartOpen(false)}
+                aria-label="Close size chart"
+                className="flex h-8 w-8 items-center justify-center text-clay transition-colors hover:text-burgundy"
+              >
+                <X size={18} strokeWidth={1.5} />
+              </button>
+            </div>
+            <div className="relative mt-4 max-h-[75vh] overflow-auto bg-paper">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={sizeChartImage}
+                alt="Samyra size chart"
+                className="mx-auto h-auto max-h-[70vh] w-full object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

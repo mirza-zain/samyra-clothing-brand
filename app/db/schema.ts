@@ -128,12 +128,34 @@ export const storeSettings = pgTable("store_settings", {
   deliveryFee: numeric("delivery_fee").notNull().default("250"),
   internationalFee: numeric("international_fee").notNull().default("2500"),
   freeDeliveryThreshold: numeric("free_delivery_threshold"),
+  sizeChartImage: text("size_chart_image"),
+  bankName: text("bank_name"),
+  bankAccountTitle: text("bank_account_title"),
+  bankAccountNumber: text("bank_account_number"),
+  bankIban: text("bank_iban"),
+  bankNote: text("bank_note"),
+  contactEmail: text("contact_email"),
+  instagramHandle: text("instagram_handle"),
+  instagramUrl: text("instagram_url"),
+  facebookLabel: text("facebook_label"),
+  facebookUrl: text("facebook_url"),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export const newsletterSubscribers = pgTable("newsletter_subscribers", {
   id: serial("id").primaryKey(),
   email: text("email").notNull().unique(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const contactInquiries = pgTable("contact_inquiries", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone"),
+  inquiryType: text("inquiry_type").notNull().default("general"),
+  orderNumber: text("order_number"),
+  message: text("message").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 

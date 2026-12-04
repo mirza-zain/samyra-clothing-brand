@@ -11,3 +11,29 @@ export const bankDetails = {
   note:
     "Transfer the exact total and upload a screenshot of the receipt. Orders are confirmed once the transfer is verified.",
 };
+
+export interface StoreContactAndBank {
+  bankName: string;
+  bankAccountTitle: string;
+  bankAccountNumber: string;
+  bankIban: string;
+  bankNote: string;
+  contactEmail: string;
+  instagramHandle: string;
+  instagramUrl: string;
+  facebookLabel: string;
+  facebookUrl: string;
+}
+
+export const DEFAULT_CONTACT_AND_BANK: StoreContactAndBank = {
+  bankName: bankDetails.bankName,
+  bankAccountTitle: bankDetails.accountTitle,
+  bankAccountNumber: bankDetails.accountNumber,
+  bankIban: bankDetails.iban,
+  bankNote: bankDetails.note,
+  contactEmail: "Samyra.pk@gmail.com",
+  instagramHandle: "@samyraofficial._",
+  instagramUrl: "https://instagram.com/samyraofficial._",
+  facebookLabel: "Samyra",
+  facebookUrl: "https://facebook.com",
+};

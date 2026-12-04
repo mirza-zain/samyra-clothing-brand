@@ -185,6 +185,7 @@ export default async function AdminOrderPage({
         <div className="space-y-6 lg:col-span-5">
           <OrderStatusForm
             orderId={order.id}
+            trackingId={order.trackingId}
             status={order.status}
             paymentStatus={order.paymentStatus}
           />

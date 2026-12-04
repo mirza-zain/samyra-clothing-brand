@@ -1,8 +1,19 @@
 import { db } from "@/app/lib/db";
 import { storeSettings } from "@/app/db/schema";
 import { getAdminUser } from "@/app/lib/admin";
-import { getDeliverySettings } from "@/app/lib/settings";
+import {
+  getDeliverySettings,
+  getSizeChartImage,
+  getStoreContactAndBank,
+} from "@/app/lib/settings";
 import type { DeliverySettings } from "@/app/lib/delivery";
+
+function textOrUndefined(value: unknown) {
+  if (value === undefined) return undefined;
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed ? trimmed : null;
+}
 
 function numberOrNull(value: unknown) {
   if (value === null || value === undefined || value === "") return null;
@@ -14,8 +25,12 @@ export async function GET(request: Request) {
   const admin = await getAdminUser(request);
   if (!admin) return Response.json({ error: "Forbidden" }, { status: 403 });
 
-  const settings = await getDeliverySettings();
-  return Response.json({ settings });
+  const [settings, sizeChartImage, contactAndBank] = await Promise.all([
+    getDeliverySettings(),
+    getSizeChartImage(),
+    getStoreContactAndBank(),
+  ]);
+  return Response.json({ settings, sizeChartImage, contactAndBank });
 }
 
 export async function PATCH(request: Request) {
@@ -69,6 +84,24 @@ export async function PATCH(request: Request) {
     );
   }
 
+  const sizeChartImage =
+    input.sizeChartImage === undefined
+      ? undefined
+      : typeof input.sizeChartImage === "string" && input.sizeChartImage.trim()
+        ? input.sizeChartImage.trim()
+        : null;
+
+  const bankName = textOrUndefined(input.bankName);
+  const bankAccountTitle = textOrUndefined(input.bankAccountTitle);
+  const bankAccountNumber = textOrUndefined(input.bankAccountNumber);
+  const bankIban = textOrUndefined(input.bankIban);
+  const bankNote = textOrUndefined(input.bankNote);
+  const contactEmail = textOrUndefined(input.contactEmail);
+  const instagramHandle = textOrUndefined(input.instagramHandle);
+  const instagramUrl = textOrUndefined(input.instagramUrl);
+  const facebookLabel = textOrUndefined(input.facebookLabel);
+  const facebookUrl = textOrUndefined(input.facebookUrl);
+
   const settings: DeliverySettings = {
     deliveryFee: Math.round(fee),
     internationalFee: Math.round(internationalFee),
@@ -82,6 +115,17 @@ export async function PATCH(request: Request) {
       settings.freeDeliveryThreshold === null
         ? null
         : String(settings.freeDeliveryThreshold),
+    ...(sizeChartImage !== undefined ? { sizeChartImage } : {}),
+    ...(bankName !== undefined ? { bankName } : {}),
+    ...(bankAccountTitle !== undefined ? { bankAccountTitle } : {}),
+    ...(bankAccountNumber !== undefined ? { bankAccountNumber } : {}),
+    ...(bankIban !== undefined ? { bankIban } : {}),
+    ...(bankNote !== undefined ? { bankNote } : {}),
+    ...(contactEmail !== undefined ? { contactEmail } : {}),
+    ...(instagramHandle !== undefined ? { instagramHandle } : {}),
+    ...(instagramUrl !== undefined ? { instagramUrl } : {}),
+    ...(facebookLabel !== undefined ? { facebookLabel } : {}),
+    ...(facebookUrl !== undefined ? { facebookUrl } : {}),
     updatedAt: new Date(),
   };
 
@@ -90,5 +134,14 @@ export async function PATCH(request: Request) {
     .values({ id: 1, ...values })
     .onConflictDoUpdate({ target: storeSettings.id, set: values });
 
-  return Response.json({ settings });
+  const [savedSizeChart, contactAndBank] = await Promise.all([
+    sizeChartImage !== undefined ? Promise.resolve(sizeChartImage) : getSizeChartImage(),
+    getStoreContactAndBank(),
+  ]);
+
+  return Response.json({
+    settings,
+    sizeChartImage: savedSizeChart,
+    contactAndBank,
+  });
 }

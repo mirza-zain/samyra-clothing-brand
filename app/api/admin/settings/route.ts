@@ -4,6 +4,7 @@ import { getAdminUser } from "@/app/lib/admin";
 import {
   getDeliverySettings,
   getSizeChartImage,
+  getStoryContent,
   getStoreContactAndBank,
 } from "@/app/lib/settings";
 import type { DeliverySettings } from "@/app/lib/delivery";
@@ -25,12 +26,13 @@ export async function GET(request: Request) {
   const admin = await getAdminUser(request);
   if (!admin) return Response.json({ error: "Forbidden" }, { status: 403 });
 
-  const [settings, sizeChartImage, contactAndBank] = await Promise.all([
+  const [settings, sizeChartImage, story, contactAndBank] = await Promise.all([
     getDeliverySettings(),
     getSizeChartImage(),
+    getStoryContent(),
     getStoreContactAndBank(),
   ]);
-  return Response.json({ settings, sizeChartImage, contactAndBank });
+  return Response.json({ settings, sizeChartImage, story, contactAndBank });
 }
 
 export async function PATCH(request: Request) {
@@ -101,6 +103,16 @@ export async function PATCH(request: Request) {
   const instagramUrl = textOrUndefined(input.instagramUrl);
   const facebookLabel = textOrUndefined(input.facebookLabel);
   const facebookUrl = textOrUndefined(input.facebookUrl);
+  const storyLabel = textOrUndefined(input.storyLabel);
+  const storyHeading = textOrUndefined(input.storyHeading);
+  const storyParagraphOne = textOrUndefined(input.storyParagraphOne);
+  const storyParagraphTwo = textOrUndefined(input.storyParagraphTwo);
+  const storyImage =
+    input.storyImage === undefined
+      ? undefined
+      : typeof input.storyImage === "string" && input.storyImage.trim()
+        ? input.storyImage.trim()
+        : null;
 
   const settings: DeliverySettings = {
     deliveryFee: Math.round(fee),
@@ -126,6 +138,11 @@ export async function PATCH(request: Request) {
     ...(instagramUrl !== undefined ? { instagramUrl } : {}),
     ...(facebookLabel !== undefined ? { facebookLabel } : {}),
     ...(facebookUrl !== undefined ? { facebookUrl } : {}),
+    ...(storyLabel !== undefined ? { storyLabel } : {}),
+    ...(storyHeading !== undefined ? { storyHeading } : {}),
+    ...(storyParagraphOne !== undefined ? { storyParagraphOne } : {}),
+    ...(storyParagraphTwo !== undefined ? { storyParagraphTwo } : {}),
+    ...(storyImage !== undefined ? { storyImage } : {}),
     updatedAt: new Date(),
   };
 

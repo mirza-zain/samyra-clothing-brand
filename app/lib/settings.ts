@@ -13,6 +13,47 @@ import {
 
 export { DEFAULT_CONTACT_AND_BANK, type StoreContactAndBank };
 
+export const DEFAULT_STORY_CONTENT = {
+  label: "Our Story",
+  heading: "Made with ease.",
+  paragraphOne:
+    "Samyra is made from two names, Sameer and Yusra. Sameer means a gentle breeze, and Yusra means ease. Together they became the feeling behind every piece.",
+  paragraphTwo:
+    "We make ready-to-wear luxury basics in rich burgundy, chocolate brown and ivory, with quiet details and soft, comfortable cuts for everyday wear and the occasions that matter.",
+  image: "/images/story-banner.jpg",
+};
+
+export type StoryContent = typeof DEFAULT_STORY_CONTENT;
+
+export async function getStoryContent(): Promise<StoryContent> {
+  try {
+    const rows = await db
+      .select({
+        label: storeSettings.storyLabel,
+        heading: storeSettings.storyHeading,
+        paragraphOne: storeSettings.storyParagraphOne,
+        paragraphTwo: storeSettings.storyParagraphTwo,
+        image: storeSettings.storyImage,
+      })
+      .from(storeSettings)
+      .where(eq(storeSettings.id, 1))
+      .limit(1);
+
+    const row = rows[0];
+    return {
+      label: row?.label?.trim() || DEFAULT_STORY_CONTENT.label,
+      heading: row?.heading?.trim() || DEFAULT_STORY_CONTENT.heading,
+      paragraphOne:
+        row?.paragraphOne?.trim() || DEFAULT_STORY_CONTENT.paragraphOne,
+      paragraphTwo:
+        row?.paragraphTwo?.trim() || DEFAULT_STORY_CONTENT.paragraphTwo,
+      image: row?.image?.trim() || DEFAULT_STORY_CONTENT.image,
+    };
+  } catch {
+    return DEFAULT_STORY_CONTENT;
+  }
+}
+
 /**
  * Reads the store's delivery configuration. Falls back to sensible defaults if
  * the settings row has not been created yet (or the read fails).

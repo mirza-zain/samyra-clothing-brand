@@ -4,12 +4,14 @@ import {
   getDeliveryCities,
   getDeliverySettings,
   getSizeChartImage,
+  getStoryContent,
   getStoreContactAndBank,
 } from "@/app/lib/settings";
 import BankAndSocialForm from "../(component)/BankAndSocialForm";
 import DeliveryCitiesManager from "../(component)/DeliveryCitiesManager";
 import DeliverySettingsForm from "../(component)/DeliverySettingsForm";
 import SizeChartForm from "../(component)/SizeChartForm";
+import StorySettingsForm from "../(component)/StorySettingsForm";
 
 export const instant = false;
 
@@ -20,10 +22,11 @@ export const metadata: Metadata = {
 
 export default async function AdminSettingsPage() {
   await connection();
-  const [delivery, cities, sizeChartImage, contactAndBank] = await Promise.all([
+  const [delivery, cities, sizeChartImage, story, contactAndBank] = await Promise.all([
     getDeliverySettings(),
     getDeliveryCities(),
     getSizeChartImage(),
+    getStoryContent(),
     getStoreContactAndBank(),
   ]);
 
@@ -37,13 +40,14 @@ export default async function AdminSettingsPage() {
           Store Settings
         </h1>
         <p className="mt-3 max-w-lg text-sm leading-relaxed text-clay">
-          Upload your size chart, update bank &amp; social details, and manage
-          delivery charges.
+          Edit your homepage story, update bank &amp; social details, and manage
+          delivery settings.
         </p>
       </header>
 
       <BankAndSocialForm initial={contactAndBank} />
       <SizeChartForm initial={sizeChartImage} />
+      <StorySettingsForm initial={story} />
       <DeliverySettingsForm initial={delivery} />
       <DeliveryCitiesManager cities={cities} />
     </main>

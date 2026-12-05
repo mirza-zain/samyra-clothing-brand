@@ -50,6 +50,13 @@
       "when": 1796413626754,
       "tag": "0006_cold_red_hulk",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796478744360,
+      "tag": "0007_even_starfox",
+      "breakpoints": true
     }
   ]
 }

@@ -7,7 +7,7 @@ import { ImagePlus, Link2, Upload, X } from "lucide-react";
 
 interface ImageUploaderProps {
   value: string[];
-  onChange: (urls: string[]) => void;
+  onChange: (urls: string[] | ((current: string[]) => string[])) => void;
   label?: string;
   max?: number;
   hint?: string;
@@ -26,8 +26,11 @@ export default function ImageUploader({
   const configured = Boolean(cloudName && preset);
 
   const add = (next: string) => {
-    if (!next || value.includes(next) || value.length >= max) return;
-    onChange([...value, next]);
+    if (!next) return;
+    onChange((current) => {
+      if (current.includes(next) || current.length >= max) return current;
+      return [...current, next];
+    });
   };
 
   const addManual = () => {
@@ -56,7 +59,9 @@ export default function ImageUploader({
             <Image src={src} alt="" fill sizes="80px" className="object-cover" />
             <button
               type="button"
-              onClick={() => onChange(value.filter((entry) => entry !== src))}
+              onClick={() =>
+                onChange((current) => current.filter((entry) => entry !== src))
+              }
               aria-label="Remove image"
               className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center bg-ink/70 text-ivory opacity-0 transition-opacity group-hover:opacity-100"
             >

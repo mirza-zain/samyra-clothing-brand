@@ -126,7 +126,7 @@ export default function ProductDetailClient({
     <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
       {/* Gallery */}
       <div className="lg:sticky lg:top-28 lg:self-start">
-        <div className="relative aspect-[4/3] overflow-hidden bg-blush">
+        <div className="relative aspect-[2/3] overflow-hidden bg-blush">
           {image && (
             <Image
               src={image}
@@ -134,7 +134,7 @@ export default function ProductDetailClient({
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+              className="object-cover object-top"
             />
           )}
 
@@ -177,11 +177,11 @@ export default function ProductDetailClient({
                 onClick={() => setActiveImage(index)}
                 aria-label={`View image ${index + 1}`}
                 aria-pressed={activeImage === index}
-                className={`relative aspect-[4/3] overflow-hidden border bg-blush transition-colors ${
+                className={`relative aspect-[2/3] overflow-hidden border bg-blush transition-colors ${
                   activeImage === index ? "border-burgundy" : "border-line hover:border-clay"
                 }`}
               >
-                <Image src={src} alt="" fill sizes="120px" className="object-cover" />
+                <Image src={src} alt="" fill sizes="120px" className="object-cover object-top" />
               </button>
             ))}
           </div>

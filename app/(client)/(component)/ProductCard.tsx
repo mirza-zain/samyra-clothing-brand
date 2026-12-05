@@ -31,14 +31,14 @@ export default function ProductCard({
       <Link
         href={`/product/${id}`}
         aria-label={`View ${name}`}
-        className="relative aspect-[3/4] overflow-hidden bg-burgundy/10"
+        className="relative aspect-[2/3] overflow-hidden bg-burgundy/10"
       >
         <Image
           src={image}
           alt={name}
           fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
+          className={`object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
             isSoldOut ? "opacity-80" : ""
           }`}
         />

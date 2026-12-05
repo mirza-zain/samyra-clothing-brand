@@ -157,16 +157,49 @@ export default function ProductForm({ product }: { product?: StoreProduct }) {
     );
   };
 
+  const updateColorImages = (
+    index: number,
+    next: string[] | ((current: string[]) => string[]),
+  ) => {
+    setColors((current) =>
+      current.map((color, position) => {
+        if (position !== index) return color;
+        const currentImages = color.images ?? [];
+        return {
+          ...color,
+          images:
+            typeof next === "function" ? next(currentImages) : next,
+        };
+      }),
+    );
+  };
+
   const removeColor = (index: number) => {
-    const removed = colors[index]?.name;
+    const removed = colors[index];
+    if (!removed) return;
+
+    const isOnlyColor = colors.length === 1;
+    const message = isOnlyColor
+      ? `Remove ${removed.name}? Its images will be removed, but stock and prices will be kept by size.`
+      : `Remove ${removed.name}? Its images and stock/price entries for this colour will be removed.`;
+    if (!window.confirm(message)) return;
+
     const next = colors.filter((_, position) => position !== index);
     setColors(next);
     setVariants((current) =>
       next.length === 0
-        ? buildVariants(sizes, [], [])
-        : removed
-          ? current.filter((variant) => variant.color !== removed)
-          : buildVariants(sizes, next, current),
+        ? buildVariants(
+            sizes,
+            [],
+            current
+              .filter((variant) => variant.color === removed.name)
+              .map(({ size, stock, price }) => ({
+                size,
+                stock,
+                ...(price !== undefined ? { price } : {}),
+              })),
+          )
+        : current.filter((variant) => variant.color !== removed.name),
     );
   };
 
@@ -522,7 +555,7 @@ export default function ProductForm({ product }: { product?: StoreProduct }) {
                       <ImageUploader
                         label="Colour images"
                         value={color.images ?? []}
-                        onChange={(next) => updateColor(index, { images: next })}
+                        onChange={(next) => updateColorImages(index, next)}
                         max={4}
                         hint="Shown on the product page when this colour is selected."
                       />

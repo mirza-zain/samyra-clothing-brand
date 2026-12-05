@@ -5,6 +5,9 @@ import { getStoryContent } from "@/app/lib/settings";
 export default async function StorySection() {
   await connection();
   const story = await getStoryContent();
+  const paragraphs = [story.paragraphOne, story.paragraphTwo]
+    .flatMap((copy) => copy.split(/\n{2,}/))
+    .filter(Boolean);
 
   return (
     <section id="story" className="border-t border-line bg-blush py-16 lg:py-24">
@@ -18,8 +21,9 @@ export default async function StorySection() {
           </h2>
 
           <div className="mt-7 space-y-5 text-[15px] leading-relaxed text-ink/85 sm:text-base">
-            <p>{story.paragraphOne}</p>
-            <p>{story.paragraphTwo}</p>
+            {paragraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
           </div>
         </div>
 

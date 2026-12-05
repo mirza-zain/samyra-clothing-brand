@@ -155,10 +155,12 @@ export async function PATCH(request: Request) {
     sizeChartImage !== undefined ? Promise.resolve(sizeChartImage) : getSizeChartImage(),
     getStoreContactAndBank(),
   ]);
+  const story = await getStoryContent();
 
   return Response.json({
     settings,
     sizeChartImage: savedSizeChart,
     contactAndBank,
+    story,
   });
 }

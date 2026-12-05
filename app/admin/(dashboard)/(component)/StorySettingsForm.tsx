@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Loader2, Save } from "lucide-react";
 import type { StoryContent } from "@/app/lib/settings";
+import { DEFAULT_STORY_CONTENT } from "@/app/lib/story-content";
 import ImageUploader from "./ImageUploader";
 
 export default function StorySettingsForm({
@@ -48,6 +49,7 @@ export default function StorySettingsForm({
         return;
       }
 
+      if (data?.story) setStory(data.story as StoryContent);
       setSaved(true);
       router.refresh();
     } catch {
@@ -70,6 +72,23 @@ export default function StorySettingsForm({
       </div>
 
       <form onSubmit={save} className="mt-5 space-y-5">
+        <button
+          type="button"
+          onClick={() => {
+            setStory((current) => ({
+              ...current,
+              label: DEFAULT_STORY_CONTENT.label,
+              heading: DEFAULT_STORY_CONTENT.heading,
+              paragraphOne: DEFAULT_STORY_CONTENT.paragraphOne,
+              paragraphTwo: DEFAULT_STORY_CONTENT.paragraphTwo,
+            }));
+            setSaved(false);
+          }}
+          className="text-xs text-burgundy underline underline-offset-4"
+        >
+          Load SAMYRA story
+        </button>
+
         <label className="block text-[10px] uppercase tracking-[0.18em] text-clay">
           Section label
           <input
@@ -91,7 +110,7 @@ export default function StorySettingsForm({
         </label>
 
         <label className="block text-[10px] uppercase tracking-[0.18em] text-clay">
-          Story paragraph 1
+          Story text (part 1)
           <textarea
             value={story.paragraphOne}
             onChange={(event) => update("paragraphOne", event.target.value)}
@@ -101,7 +120,7 @@ export default function StorySettingsForm({
         </label>
 
         <label className="block text-[10px] uppercase tracking-[0.18em] text-clay">
-          Story paragraph 2
+          Story text (part 2)
           <textarea
             value={story.paragraphTwo}
             onChange={(event) => update("paragraphTwo", event.target.value)}

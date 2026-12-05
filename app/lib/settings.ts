@@ -10,20 +10,13 @@ import {
   type DeliveryCity,
   type DeliverySettings,
 } from "@/app/lib/delivery";
+import {
+  DEFAULT_STORY_CONTENT,
+  type StoryContent,
+} from "@/app/lib/story-content";
 
 export { DEFAULT_CONTACT_AND_BANK, type StoreContactAndBank };
-
-export const DEFAULT_STORY_CONTENT = {
-  label: "Our Story",
-  heading: "Made with ease.",
-  paragraphOne:
-    "Samyra is made from two names, Sameer and Yusra. Sameer means a gentle breeze, and Yusra means ease. Together they became the feeling behind every piece.",
-  paragraphTwo:
-    "We make ready-to-wear luxury basics in rich burgundy, chocolate brown and ivory, with quiet details and soft, comfortable cuts for everyday wear and the occasions that matter.",
-  image: "/images/story-banner.jpg",
-};
-
-export type StoryContent = typeof DEFAULT_STORY_CONTENT;
+export { DEFAULT_STORY_CONTENT, type StoryContent };
 
 export async function getStoryContent(): Promise<StoryContent> {
   try {

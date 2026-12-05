@@ -57,6 +57,13 @@
       "when": 1796478744360,
       "tag": "0007_even_starfox",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796483554517,
+      "tag": "0008_quiet_giant_girl",
+      "breakpoints": true
     }
   ]
 }

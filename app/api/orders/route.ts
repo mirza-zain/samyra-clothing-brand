@@ -103,24 +103,14 @@ export async function POST(request: Request) {
       ? paymentReceipt
       : null;
 
-  const requestedMethod =
-    paymentMethod === "cod" || paymentMethod === "bank_transfer"
-      ? paymentMethod
-      : "bank_transfer";
-
-  const isKarachi =
-    customer.city.trim().toLowerCase() === "karachi" &&
-    ["pakistan", "pk"].includes(customer.country.trim().toLowerCase());
-  const isCod = requestedMethod === "cod";
-
-  if (isCod && !isKarachi) {
+  if (paymentMethod !== "bank_transfer") {
     return Response.json(
-      { error: "Cash on delivery is only available in Karachi." },
+      { error: "Bank transfer is the only available payment method." },
       { status: 400 },
     );
   }
 
-  if (!isCod && !receipt) {
+  if (!receipt) {
     return Response.json(
       { error: "Please upload a screenshot of your bank transfer." },
       { status: 400 },
@@ -229,9 +219,9 @@ export async function POST(request: Request) {
         totalAmount: String(totalAmount),
         discountCode: promo.code,
         status: "pending",
-        paymentMethod: isCod ? "cod" : "bank_transfer",
-        paymentStatus: isCod ? "unpaid" : "pending_verification",
-        paymentReceipt: isCod ? null : receipt,
+        paymentMethod: "bank_transfer",
+        paymentStatus: "pending_verification",
+        paymentReceipt: receipt,
       })
       .returning();
 

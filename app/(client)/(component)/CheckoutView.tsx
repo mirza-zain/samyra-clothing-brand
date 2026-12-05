@@ -94,9 +94,6 @@ export default function CheckoutView({
   const [receipt, setReceipt] = useState("");
   const [receiptUploading, setReceiptUploading] = useState(false);
   const [receiptError, setReceiptError] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<"bank_transfer" | "cod">(
-    "bank_transfer",
-  );
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -115,10 +112,6 @@ export default function CheckoutView({
       ? cityCustom
       : citySelection
     : cityCustom;
-
-  const codAvailable =
-    isPakistan && effectiveCity.trim().toLowerCase() === "karachi";
-  const activePaymentMethod = codAvailable ? paymentMethod : "bank_transfer";
 
   const quote = quoteDelivery(
     delivery,
@@ -233,7 +226,7 @@ export default function CheckoutView({
       setError("Your bag is empty.");
       return;
     }
-    if (activePaymentMethod === "bank_transfer" && !receipt) {
+    if (!receipt) {
       setError("Please upload a screenshot of your bank transfer.");
       return;
     }
@@ -253,9 +246,8 @@ export default function CheckoutView({
           address: form.address.trim(),
           city: effectiveCity.trim(),
           country: countryName,
-          paymentMethod: activePaymentMethod,
-          paymentReceipt:
-            activePaymentMethod === "bank_transfer" ? receipt : undefined,
+          paymentMethod: "bank_transfer",
+          paymentReceipt: receipt,
           discountCode: promo?.code,
           items: items.map((item) => ({
             productId: item.productId,
@@ -353,8 +345,8 @@ export default function CheckoutView({
               Complete your <em className="italic">order</em>
             </h1>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-clay">
-              Fill in your delivery details below, pay by bank transfer (or cash
-              on delivery in Karachi), and upload your receipt.
+              Fill in your delivery details below, pay by bank transfer, and
+              upload your receipt.
             </p>
           </div>
           <a
@@ -622,81 +614,18 @@ export default function CheckoutView({
 
           <section className="border border-line bg-paper/70 p-5 sm:p-7">
             <h2 className="border-b border-line pb-3 text-[11px] font-medium uppercase tracking-[0.2em] text-burgundy">
-              2 · Payment method &amp; receipt
+              2 · Bank transfer &amp; receipt
             </h2>
 
-            <div className="mt-5 space-y-3">
-              <label
-                className={`flex cursor-pointer items-start gap-3 border p-4 transition-colors ${
-                  activePaymentMethod === "bank_transfer"
-                    ? "border-burgundy bg-white/55"
-                    : "border-line bg-white/25 hover:border-burgundy/40"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="paymentMethod"
-                  value="bank_transfer"
-                  checked={activePaymentMethod === "bank_transfer"}
-                  onChange={() => setPaymentMethod("bank_transfer")}
-                  className="mt-0.5 accent-burgundy"
-                />
-                <span className="block">
-                  <span className="block text-sm text-ink">Bank transfer</span>
-                  <span className="mt-0.5 block text-xs text-clay">
-                    Transfer the total to our account and upload a screenshot of
-                    the receipt for verification.
-                  </span>
-                </span>
-              </label>
-
-              <label
-                className={`flex items-start gap-3 border p-4 transition-colors ${
-                  codAvailable
-                    ? `cursor-pointer ${
-                        activePaymentMethod === "cod"
-                          ? "border-burgundy bg-burgundy/5"
-                          : "border-line hover:border-burgundy/40"
-                      }`
-                    : "cursor-not-allowed border-line/70 bg-line/20 opacity-60"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="paymentMethod"
-                  value="cod"
-                  checked={activePaymentMethod === "cod"}
-                  onChange={() => setPaymentMethod("cod")}
-                  disabled={!codAvailable}
-                  className="mt-0.5 accent-burgundy"
-                />
-                <span className="block">
-                  <span className="block text-sm text-ink">
-                    Cash on delivery
-                  </span>
-                  <span className="mt-0.5 block text-xs text-clay">
-                    {codAvailable
-                      ? "Pay in cash when your order is delivered."
-                      : "Available for Karachi orders only. Select Karachi as your city to use cash on delivery."}
-                  </span>
-                </span>
-              </label>
+            <div className="mt-5 border border-burgundy bg-white/55 p-4">
+              <span className="block text-sm text-ink">Bank transfer</span>
+              <span className="mt-0.5 block text-xs text-clay">
+                Transfer the total to our account and upload a screenshot of the
+                receipt for verification.
+              </span>
             </div>
 
-            {activePaymentMethod === "cod" ? (
-              <div className="mt-5 border border-line bg-paper p-5">
-                <p className="text-sm text-ink">
-                  Cash on delivery selected
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-clay">
-                  Please keep <span className="text-ink">{formatPrice(total)}</span>{" "}
-                  ready at delivery. Our team will confirm your Karachi order
-                  before dispatch.
-                </p>
-              </div>
-            ) : (
-              <>
-                <div className="mt-5 border border-line bg-paper p-5">
+            <div className="mt-5 border border-line bg-paper p-5">
                   <dl className="space-y-3 text-sm">
                     <div className="flex justify-between gap-4">
                       <dt className="text-clay">Bank</dt>
@@ -796,9 +725,7 @@ export default function CheckoutView({
                       to enable receipt uploads.
                     </p>
                   )}
-                </div>
-              </>
-            )}
+            </div>
           </section>
         </div>
 

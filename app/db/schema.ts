@@ -77,7 +77,7 @@ export const orders = pgTable("orders", {
   deliveryAmount: numeric("delivery_amount").notNull().default("0"),
   discountCode: text("discount_code"),
   status: text("status").notNull().default("pending"),
-  paymentMethod: text("payment_method").notNull().default("cod"),
+  paymentMethod: text("payment_method").notNull().default("bank_transfer"),
   paymentStatus: text("payment_status").notNull().default("unpaid"),
   paymentReceipt: text("payment_receipt"),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),

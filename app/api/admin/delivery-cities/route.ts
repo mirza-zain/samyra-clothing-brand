@@ -3,12 +3,15 @@ import { deliveryCharges } from "@/app/db/schema";
 import { getAdminUser } from "@/app/lib/admin";
 
 function isUniqueViolation(error: unknown) {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    (error as { code?: string }).code === "23505"
-  );
+  return getDatabaseErrorCode(error) === "23505";
+}
+
+function getDatabaseErrorCode(error: unknown): string | undefined {
+  if (typeof error !== "object" || error === null) return undefined;
+
+  const databaseError = error as { code?: unknown; cause?: unknown };
+  if (typeof databaseError.code === "string") return databaseError.code;
+  return getDatabaseErrorCode(databaseError.cause);
 }
 
 export async function GET(request: Request) {
@@ -65,6 +68,13 @@ export async function POST(request: Request) {
       return Response.json(
         { error: "A rate for this city already exists." },
         { status: 409 },
+      );
+    }
+    console.error("Failed to add delivery city rate:", error);
+    if (getDatabaseErrorCode(error) === "42P01") {
+      return Response.json(
+        { error: "Delivery rates are not set up in the database. Run database migrations." },
+        { status: 500 },
       );
     }
     return Response.json(

@@ -22,6 +22,14 @@ function numberOrNull(value: unknown) {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
+function getDatabaseErrorCode(error: unknown): string | undefined {
+  if (typeof error !== "object" || error === null) return undefined;
+
+  const databaseError = error as { code?: unknown; cause?: unknown };
+  if (typeof databaseError.code === "string") return databaseError.code;
+  return getDatabaseErrorCode(databaseError.cause);
+}
+
 export async function GET(request: Request) {
   const admin = await getAdminUser(request);
   if (!admin) return Response.json({ error: "Forbidden" }, { status: 403 });
@@ -146,10 +154,28 @@ export async function PATCH(request: Request) {
     updatedAt: new Date(),
   };
 
-  await db
-    .insert(storeSettings)
-    .values({ id: 1, ...values })
-    .onConflictDoUpdate({ target: storeSettings.id, set: values });
+  try {
+    await db
+      .insert(storeSettings)
+      .values({ id: 1, ...values })
+      .onConflictDoUpdate({ target: storeSettings.id, set: values });
+  } catch (error) {
+    console.error("Failed to save delivery settings:", error);
+    const code = getDatabaseErrorCode(error);
+    if (code === "42P01" || code === "42703") {
+      return Response.json(
+        {
+          error:
+            "Delivery settings are not configured in the database. Run database migrations.",
+        },
+        { status: 500 },
+      );
+    }
+    return Response.json(
+      { error: "Could not save delivery settings." },
+      { status: 500 },
+    );
+  }
 
   const [savedSizeChart, contactAndBank] = await Promise.all([
     sizeChartImage !== undefined ? Promise.resolve(sizeChartImage) : getSizeChartImage(),
